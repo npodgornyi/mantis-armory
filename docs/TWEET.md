@@ -26,14 +26,14 @@ free: npodgornyi.github.io/mantis-armory
 
 ```text
 price in tokens for a build like this: 225m all-in.
-this one took ~185m tokens and 440 model calls.
+this one took ~188m tokens and 446 model calls.
 
 site + 48s film + 24s reel + music + deploy.
 
 dm if you want one.
 ```
 
-> «225m all-in» — рекомендуемый прайс. «~185m» — фактический объём по логу DSH
+> «225m all-in» — рекомендуемый прайс. «~188m» — фактический объём по логу DSH
 > (детали и вторая метрика без кэша — в [`PRICING.md`](PRICING.md)). Цифры обновляются
 > на момент финализации; поправьте перед публикацией, если хотите другую цену.
 
@@ -62,7 +62,7 @@ built on @dottermon's dotta-experiments (MIT) → github.com/aimrdy/dotta-experi
 
 ```text
 прайс в токенах за такой заказ: 225m all-in.
-на этот ушло ~185m токенов и 440 вызовов модели.
+на этот ушло ~188m токенов и 446 вызовов модели.
 
 сайт + 48с фильм + 24с рил + музыка + деплой.
 ```

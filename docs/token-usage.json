@@ -1,13 +1,13 @@
 {
-  "asOf": "2026-12-25T19:50+03:00",
+  "asOf": "2026-12-25T20:10+03:00",
   "method": "sum of per-call totalTokens (inputTokens + cacheReadTokens + outputTokens) in DSH session logs; lead session + two subagent sessions; snapshot copies and other projects excluded",
   "breakdown": {
     "lead": {
-      "calls": 282,
-      "inputTokens": 6829984,
-      "outputTokens": 535544,
-      "cacheReadTokens": 129504384,
-      "totalTokens": 136869912
+      "calls": 288,
+      "inputTokens": 6832321,
+      "outputTokens": 543046,
+      "cacheReadTokens": 134177280,
+      "totalTokens": 141552647
     },
     "gun-engineer": {
       "calls": 117,
@@ -25,13 +25,13 @@
     }
   },
   "total": {
-    "calls": 440,
-    "inputTokens": 8345262,
-    "outputTokens": 1082469,
-    "cacheReadTokens": 173756416,
-    "totalTokens": 183184147
+    "calls": 446,
+    "inputTokens": 8347599,
+    "outputTokens": 1089971,
+    "cacheReadTokens": 178429312,
+    "totalTokens": 187866882
   },
-  "freshInputPlusOutput": 9427731,
+  "freshInputPlusOutput": 9437570,
   "recommendedPrice": {
     "fullPackage": 225000000,
     "armory": 125000000,
@@ -40,5 +40,5 @@
     "score": 20000000,
     "qaDeploy": 10000000
   },
-  "note": "Final recalculation 25 Dec 2026 19:50 MSK after blue-laser update and 24s reel; session usage may grow a little after this point."
+  "note": "Final recalculation after the blue-laser update, 24s reel and deployment; all deliverables live."
 }
