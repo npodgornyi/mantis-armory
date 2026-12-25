@@ -30,13 +30,13 @@ _(≈ 237 символов; ссылка отдельной строкой, чт
 ```text
 Price in tokens for a build like this: 175M all-in.
 
-Actual spend: 151M tokens · 398 model calls · 2 subagents.
+Actual spend: 158M tokens · 406 model calls · 2 subagents.
 Includes: interactive 3D armory + 48s film + 32s reel + original score + QA + free GitHub Pages deploy.
 
 Want one for your product? DM.
 ```
 
-> «175M all-in» — рекомендуемый прайс; «151M» — фактический объём по логу DSH на момент финализации.
+> «175M all-in» — рекомендуемый прайс; «158M» — фактический объём по логу DSH на момент финализации.
 > Разбивка и методика — в [`PRICING.md`](PRICING.md). Если считать только новые input+output без cache-read,
 > цифры другие — там же обе метрики. Поправьте цену перед публикацией, если хотите другую маржу.
 
@@ -85,7 +85,7 @@ npodgornyi.github.io/mantis-armory
 
 ```text
 Прайс в токенах за такой заказ: 175M all-in.
-Фактический расход: 151M токенов · 398 вызовов модели · 2 субагента.
+Фактический расход: 158M токенов · 406 вызовов модели · 2 субагента.
 Внутри: 3D-витрина + 48с фильм + 32с рил + партитура + QA + бесплатный деплой на GitHub Pages.
 
 Нужен такой под ваш продукт — в личку.

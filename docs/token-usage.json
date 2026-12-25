@@ -1,13 +1,13 @@
 {
-  "asOf": "2026-12-25T18:12+03:00",
+  "asOf": "2026-12-25T18:25+03:00",
   "method": "sum of per-call totalTokens (inputTokens + cacheReadTokens + outputTokens) in DSH session logs; lead session + two subagent sessions; snapshot copies and other projects excluded",
   "breakdown": {
     "lead": {
-      "calls": 240,
-      "inputTokens": 3829555,
-      "outputTokens": 468781,
-      "cacheReadTokens": 100641024,
-      "totalTokens": 104939360
+      "calls": 248,
+      "inputTokens": 3832398,
+      "outputTokens": 476831,
+      "cacheReadTokens": 106893056,
+      "totalTokens": 111202285
     },
     "gun-engineer": {
       "calls": 117,
@@ -25,13 +25,13 @@
     }
   },
   "total": {
-    "calls": 398,
-    "inputTokens": 5344833,
-    "outputTokens": 1015706,
-    "cacheReadTokens": 144893056,
-    "totalTokens": 151253595
+    "calls": 406,
+    "inputTokens": 5347676,
+    "outputTokens": 1023756,
+    "cacheReadTokens": 151145088,
+    "totalTokens": 157516520
   },
-  "freshInputPlusOutput": 6360539,
+  "freshInputPlusOutput": 6371432,
   "recommendedPrice": {
     "fullPackage": 175000000,
     "armory": 100000000,
