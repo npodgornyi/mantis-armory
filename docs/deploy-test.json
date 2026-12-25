@@ -17,7 +17,7 @@
     },
     "live: film plays with score from subpath": {
       "ok": true,
-      "detail": "{\"hidden\":false,\"clock\":\"00:02\",\"ct\":2.56,\"paused\":false}"
+      "detail": "{\"hidden\":false,\"clock\":\"00:02\",\"ct\":2.55,\"paused\":false}"
     },
     "live: no console/page errors": {
       "ok": true,
