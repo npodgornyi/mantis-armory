@@ -6,7 +6,7 @@ import { SPILL } from './spill.js';
 import { HEAT } from './heat.js';
 import { PANE } from './model.js';
 
-export const RED = [1, 0.13, 0.09], WARM = [1, 0.9, 0.66], WALL_Z = -6.5;
+export const RED = [1, 0.13, 0.09], WARM = [1, 0.9, 0.66], BLUE = [0.22, 0.56, 1.0], WALL_Z = -6.5; // RED stays the sight reticle; BLUE is the laser
 const V3 = () => uniform(new THREE.Vector3());
 // a star with a body: six points, hollow in between, 24 flat faces
 function starry() {
@@ -22,7 +22,7 @@ export function createGlow() {
   const strip = new THREE.PlaneGeometry(1, 2, 24, 1).translate(0.5, 0, 0), card = new THREE.PlaneGeometry(2, 2), puffs = new THREE.InstancedBufferGeometry(); puffs.index = card.index; puffs.setAttribute('position', card.attributes.position); puffs.instanceCount = 0;
   const [seat, kind] = ['seat', 'sort'].map((n) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(MOST * 4), 4).setUsage(THREE.DynamicDrawUsage); puffs.setAttribute(n, a); return a; }); // seat: place, size. sort: age 0..1, seed, spark or smoke, strength
   const GEMS = 28, gems = starry(), [spot, roll, fire] = ['spot', 'roll', 'fire'].map((n) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(GEMS * 4), 4).setUsage(THREE.DynamicDrawUsage); gems.setAttribute(n, a); return a; }); // spot: place, size. roll: how it is turned. fire: strength
-  const red = vec3(...RED), warm = vec3(...WARM);
+  const red = vec3(...RED), blue = vec3(...BLUE), warm = vec3(...WARM);
 
   const set = (hide = null, square = false) => { // square: flash and smoke in square pieces, for the look of blocks
     const cut = (v, n) => (square ? floor(v.mul(n)).add(0.5).div(n) : v); // positionGeometry, because positionLocal is overwritten by positionNode before the varyings read it
@@ -39,12 +39,12 @@ export function createGlow() {
 
     const W = 0.24; add(strip, band(G.from, G.to, float(W), float(W)), () => {
       const reach = length(G.to.sub(G.from)), far = t.mul(reach), d = abs(s).mul(W), thin = max(float(0.02), G.unit.mul(0.62)), soft = hide ? G.unit.mul(0.05) : fwidth(d), core = smoothstep(thin.add(soft), thin.sub(soft), d), air = mist(2.2), dust = smoothstep(0.42, 0.6, mx_noise_float(positionWorld.mul(9).add(vec3(G.time.mul(0.9), G.time.mul(-0.5), 0)))); // dust that lights up as it drifts through
-      const fade = exp(far.mul(-0.05)); return red.mul(exp(d.mul(-13)).sub(0.044).max(0).mul(air).mul(0.5)).add(mix(red, vec3(1, 0.72, 0.62), 0.55).mul(core).mul(air.mul(0.35).add(0.7).add(dust.mul(0.5)))).mul(fade).mul(G.laser);
+      const fade = exp(far.mul(-0.05)); return blue.mul(exp(d.mul(-13)).sub(0.044).max(0).mul(air).mul(0.5)).add(mix(blue, vec3(0.72, 0.9, 1.0), 0.55).mul(core).mul(air.mul(0.35).add(0.7).add(dust.mul(0.5)))).mul(fade).mul(G.laser);
     });
     const flat = (size, z = 0) => G.right.mul(positionGeometry.x.mul(size)).add(G.up.mul(positionGeometry.y.mul(size))).add(cross(G.right, G.up).mul(z)); // a card that faces the camera; right and up are those of the camera
     const face = (at, size) => () => at.add(flat(size, 0.3)).add(shift), q = varying(positionGeometry.xy), toward = (dir, at) => smoothstep(0.55, 1, dot(dir, normalize(cameraPosition.sub(at))));
     const flare = (at, dir, power, colour, base) => add(card, face(at, toward(dir, at).mul(1.05).add(base)), () => { const r = length(q), k = toward(dir, at), ray = exp(abs(q.y).mul(-26)).mul(exp(abs(q.x).mul(-6))).add(exp(abs(q.x).mul(-34)).mul(exp(abs(q.y).mul(-6))).mul(0.5)); return colour.mul(exp(r.mul(-7)).mul(1.5).add(ray.mul(k).mul(1.3)).sub(0.012).max(0)).add(exp(r.mul(-19)).mul(k)).mul(power).mul(smoothstep(1, 0.7, r)); });
-    flare(G.from, G.dir, G.laser, red, 0.34); flare(G.lampAt, normalize(G.lampTo.sub(G.lampAt)), G.lamp, warm, 0.62);
+    flare(G.from, G.dir, G.laser, blue, 0.34); flare(G.lampAt, normalize(G.lampTo.sub(G.lampAt)), G.lamp, warm, 0.62);
     add(strip, band(G.lampAt, G.lampTo, float(0.34), float(3.1)), () => { const e = float(1).sub(s.mul(s)).max(0); return warm.mul(e.mul(e)).mul(smoothstep(1, 0, t).pow(1.7)).mul(t.mul(2.2).add(0.5).min(1)).mul(mist(0.9).mul(0.45).add(0.5)).mul(0.36).mul(G.lamp); });
 
     // the shot: a star at the muzzle, another shape every time, and a tongue ahead of it, in three flat colours with hard edges

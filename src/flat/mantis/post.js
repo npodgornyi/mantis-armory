@@ -3,7 +3,7 @@ import * as THREE from 'three/webgpu';
 import { Fn, If, abs, atan, clamp, cos, dot, exp, float, floor, fract, length, max, min, mix, mrt, mx_noise_float, normalView, output, pass, rtt, sin, smoothstep, step, texture, uniform, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
 import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js';
 import { LIGHT, RAMPS } from './look.js';
-import { RED, WALL_Z, WARM } from './glow.js';
+import { BLUE, WALL_Z, WARM } from './glow.js';
 import { SPILL, burnt, filmed, fired, onGun } from './spill.js';
 import { glowing, heat } from './heat.js';
 
@@ -71,7 +71,7 @@ export function createPost(renderer, scene, camera, glow, others, wave) { // glo
     const dot2 = length(spot.sub(vec3(U.hit.xyz.xy, WALL_Z))), point = exp(dot2.mul(dot2).mul(-160)).mul(1.6).add(exp(dot2.mul(-7)).mul(0.22)).add(exp(dot2.mul(-1.5)).mul(0.018)).mul(U.hit.w), burst = exp(length(spot.sub(G.muzzle)).mul(-0.42)).mul(G.flash).mul(G.size), thrown = vec3(...WARM).mul(pool).add(vec3(1, 0.62, 0.3).mul(burst.mul(0.9)));
     // the flashes throw a little light on the wall behind them
     const lit = float(0).toVar(); for (let i = 0; i < 4; i++) { const st = U.stars.element(i), e = length(g.sub(st.xy).sub(U.drop.mul(0.4))).div(st.w.max(1)); lit.addAssign(exp(e.mul(e).mul(-1)).mul(min(st.z.div(14), 1))); }
-    return vec4(max(mix(wallWas.sample(at).rgb, wall.sample(at).rgb, SPILL.wall).mul(thrown.mul(9).add(beam.mul(3)).add(1)).add(shine.mul(0.055)).add(thrown.mul(0.03)).mul(mix(vec3(1), vec3(0.14, 0.12, 0.11), k)).add(vec3(1, 0.8, 0.5).mul(lit).mul(0.011)).add(vec3(...RED).mul(point)).add(vec3(1, 0.7, 0.6).mul(exp(dot2.mul(dot2).mul(-700))).mul(U.hit.w)).add(grain), 0), beam);
+    return vec4(max(mix(wallWas.sample(at).rgb, wall.sample(at).rgb, SPILL.wall).mul(thrown.mul(9).add(beam.mul(3)).add(1)).add(shine.mul(0.055)).add(thrown.mul(0.03)).mul(mix(vec3(1), vec3(0.14, 0.12, 0.11), k)).add(vec3(1, 0.8, 0.5).mul(lit).mul(0.011)).add(vec3(...BLUE).mul(point)).add(vec3(0.62, 0.82, 1.0).mul(exp(dot2.mul(dot2).mul(-700))).mul(U.hit.w)).add(grain), 0), beam);
   });
   const linear = { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }, front = rtt(drawn(), 4, 4, linear), back = rtt(behind(), 4, 4, { ...linear, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
   // The finished picture of the gun, kept once a frame for the layers that read it. Nothing of the last picture is mixed in: that showed as motion blur from close by.

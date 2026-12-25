@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T15:09:05.574Z",
+  "at": "2026-12-25T16:40:28.322Z",
   "viewport": "1920x1080",
   "checks": [
     {
@@ -240,7 +240,7 @@
     {
       "name": "measured frame cost < 6 ms",
       "ok": true,
-      "detail": "2.77 ms/frame"
+      "detail": "1.98 ms/frame"
     },
     {
       "name": "no console/page errors during the whole session",
@@ -301,7 +301,7 @@
       "light",
       "drum"
     ],
-    "msPerFrame": 2.77
+    "msPerFrame": 1.98
   },
   "failed": 0
 }

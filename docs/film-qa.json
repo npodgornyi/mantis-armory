@@ -3,7 +3,7 @@
     {
       "t": 0.55,
       "name": "prelude",
-      "ct": 0.57,
+      "ct": 0.59,
       "state": {
         "ready": true,
         "theme": 0,
@@ -36,7 +36,7 @@
     {
       "t": 2.75,
       "name": "exploded",
-      "ct": 2.78,
+      "ct": 2.77,
       "state": {
         "ready": true,
         "theme": 0,
@@ -102,7 +102,7 @@
     {
       "t": 6.2,
       "name": "assemble-2",
-      "ct": 6.25,
+      "ct": 6.21,
       "state": {
         "ready": true,
         "theme": 0,
@@ -135,7 +135,7 @@
     {
       "t": 8.7,
       "name": "mantis",
-      "ct": 8.72,
+      "ct": 8.71,
       "state": {
         "ready": true,
         "theme": 0,
@@ -168,7 +168,7 @@
     {
       "t": 12.7,
       "name": "scorched",
-      "ct": 12.72,
+      "ct": 12.71,
       "state": {
         "ready": true,
         "theme": 1,
@@ -235,7 +235,7 @@
     {
       "t": 20.7,
       "name": "polar",
-      "ct": 20.75,
+      "ct": 20.7,
       "state": {
         "ready": true,
         "theme": 3,
@@ -268,7 +268,7 @@
     {
       "t": 24.7,
       "name": "orchid",
-      "ct": 24.73,
+      "ct": 24.75,
       "state": {
         "ready": true,
         "theme": 4,
@@ -355,8 +355,8 @@
           "Magazine"
         ],
         "parts": 61,
-        "az": 32,
-        "zoom": 1.03,
+        "az": 33,
+        "zoom": 1.04,
         "sound": true
       },
       "film": true,
@@ -370,7 +370,7 @@
     {
       "t": 32.55,
       "name": "action-1",
-      "ct": 32.6,
+      "ct": 32.57,
       "state": {
         "ready": true,
         "theme": 5,
@@ -404,7 +404,7 @@
     {
       "t": 34.5,
       "name": "action-2",
-      "ct": 34.52,
+      "ct": 34.54,
       "state": {
         "ready": true,
         "theme": 5,
@@ -423,8 +423,8 @@
           "Magazine"
         ],
         "parts": 61,
-        "az": 21,
-        "zoom": 1.79,
+        "az": 20,
+        "zoom": 1.81,
         "sound": true
       },
       "film": true,
@@ -438,7 +438,7 @@
     {
       "t": 36.5,
       "name": "action-3",
-      "ct": 36.52,
+      "ct": 36.54,
       "state": {
         "ready": true,
         "theme": 5,
@@ -506,7 +506,7 @@
     {
       "t": 40.8,
       "name": "finale-a",
-      "ct": 40.8,
+      "ct": 40.81,
       "state": {
         "ready": true,
         "theme": 1,
@@ -539,7 +539,7 @@
     {
       "t": 41.9,
       "name": "finale-b",
-      "ct": 41.92,
+      "ct": 41.93,
       "state": {
         "ready": true,
         "theme": 4,
@@ -573,7 +573,7 @@
     {
       "t": 43.4,
       "name": "find-finish",
-      "ct": 43.41,
+      "ct": 43.43,
       "state": {
         "ready": true,
         "theme": 0,
@@ -606,7 +606,7 @@
     {
       "t": 45.2,
       "name": "endcard",
-      "ct": 45.22,
+      "ct": 45.24,
       "state": {
         "ready": true,
         "theme": 0,
@@ -639,7 +639,7 @@
     {
       "t": 47.8,
       "name": "tail",
-      "ct": 47.82,
+      "ct": 47.85,
       "state": {
         "ready": true,
         "theme": 0,

@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
 const ROOT = process.cwd(), CAP = join(ROOT, 'film', '_reel-capture'), FR = join(ROOT, 'film', '_reel-frames');
-const FPS = 60, TOTAL = 32 * FPS, DURATION = 32.0;
+const FPS = 60, TOTAL = 24 * FPS, DURATION = 24.0;
 rmSync(CAP, { recursive: true, force: true }); rmSync(FR, { recursive: true, force: true });
 mkdirSync(CAP, { recursive: true }); mkdirSync(FR, { recursive: true });
 
@@ -81,8 +81,8 @@ const CSS = `
 #reel-ui .re-url span{font:600 8px/1 var(--mono);letter-spacing:.18em;padding:6px 8px 5px;border:1px solid rgba(0,0,0,.35)}
 #reel-ui .re-url b{font-family:var(--pixel,'Jersey 10',monospace);font-weight:400;font-size:clamp(27px,2.3vw,40px);line-height:.8;letter-spacing:.02em}
 #reel-ui .re-url i{font-size:26px;line-height:1}
-#reel-ui .re-meta{font:500 8px/1.8 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--reel-dim)}
-#reel-ui .re-credit{margin-top:22px;font:400 7px/1.8 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--reel-faint)}
+#reel-ui .re-meta{font:500 8.5px/1.8 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--reel-dim)}
+#reel-ui .re-credit{margin-top:20px;font:500 10px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--reel-dim)}
 #reel-ui .re-phone{width:262px;padding:8px;border:2px solid rgba(239,238,227,.26);border-radius:30px;background:#0c110c;box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.6);transform:rotate(3deg);animation:reelPhone .8s .15s cubic-bezier(.2,.8,.2,1) both}
 #reel-ui .re-end.on .re-phone{animation:reelPhone .8s .15s cubic-bezier(.2,.8,.2,1) both}
 @keyframes reelPhone{from{opacity:0;transform:translateY(34px) rotate(5deg) scale(.96)}to{opacity:1;transform:rotate(3deg)}}
@@ -94,16 +94,15 @@ const CSS = `
 const HTML = `
 <div id="reel-ui">
   <div class="reel-open" id="reel-open">
-    <div class="ro-top"><span>MANTIS FIELD ARMORY</span><span>FEATURE REEL · 00:32</span></div>
+    <div class="ro-top"><span>MANTIS FIELD ARMORY</span><span>after @azygod's pixel film</span></div>
     <div class="ro-core">
-      <div class="ro-kicker"><i></i>MANTIS FIELD ARMORY<i></i>FEATURE REEL<i></i>2026</div>
       <div class="ro-mark">${MARK}</div>
       <div class="ro-name">MANTIS</div>
-      <div class="ro-tag">An interactive 3D pixel-art armory.</div>
-      <div class="ro-meta">M-07 MODULAR CARBINE <i>·</i> SIX FINISHES <i>·</i> 61 PARTS <i>·</i> 32 SECONDS</div>
+      <div class="ro-tag">a 3D pixel-art rifle you can play with.</div>
+      <div class="ro-meta">M-07 MODULAR CARBINE <i>·</i> 6 FINISHES <i>·</i> 61 PARTS <i>·</i> 24 SECONDS</div>
       <div class="ro-rule"></div>
     </div>
-    <div class="ro-bottom"><span>DRAG · ZOOM · FIRE · EXPLODE · RECOLOUR</span><span>● LIVE 3D RENDER</span></div>
+    <div class="ro-bottom"><span>DRAG · EXPLODE · RECOLOUR · FIRE</span><span>● LIVE IN YOUR BROWSER</span></div>
   </div>
 
   <div class="reel-head" id="reel-head">
@@ -116,18 +115,18 @@ const HTML = `
 
   <div class="reel-end" id="reel-end">
     <div class="re-end-left">
-      <div class="re-kicker">MANTIS FIELD ARMORY <i>·</i> M-07 MODULAR CARBINE</div>
+      <div class="re-kicker">MANTIS FIELD ARMORY <i>·</i> M-07</div>
       <div class="re-mark">${MARK}</div>
       <h2 class="re-title">MANTIS</h2>
-      <p class="re-tag">Six finishes. Sixty-one parts. One instinct.</p>
+      <p class="re-tag">a 3D pixel-art rifle you can play with.</p>
       <div class="re-feats"><span>6 FINISHES</span><i>·</i><span>61 PARTS</span><i>·</i><span>5 MODULES</span><i>·</i><span>4 VIEWS</span><i>·</i><span>48s FILM</span></div>
-      <div class="re-url"><span>LIVE NOW</span><b>npodgornyi.github.io/mantis-armory</b><i>→</i></div>
-      <div class="re-meta">FREE IN YOUR BROWSER · WEBGPU / WEBGL2 · DESKTOP + MOBILE · SOUND ON</div>
-      <div class="re-credit">AFTER @AZYGOD'S MANTIS FILM · ENGINE: DOTTA-EXPERIMENTS (MIT) · 2026</div>
+      <div class="re-url"><span>PLAY NOW</span><b>npodgornyi.github.io/mantis-armory</b><i>→</i></div>
+      <div class="re-meta">FREE · DESKTOP + MOBILE · SOUND ON</div>
+      <div class="re-credit">original pixel film: @azygod · engine: @dottermon's dotta-experiments (MIT)</div>
     </div>
     <div class="re-end-right">
       <div class="re-phone"><div class="re-phone-top"></div><img src="__MOBILE__" alt=""></div>
-      <div class="re-phone-cap">390×844 · SAME ARMORY</div>
+      <div class="re-phone-cap">390×844</div>
     </div>
   </div>
 
@@ -210,74 +209,60 @@ const setup = await page.evaluate(({ css, html }) => {
     requestAnimationFrame(step);
   };
 
-  at(1.82, () => open.classList.add('is-out'));
-  at(2.02, () => { R.setHead('MANTIS FIELD ARMORY — M-07', 'REAL-TIME 3D<br>PIXEL ART', 'An interactive armory you can touch.'); R.flash(.1, 300); });
-  at(2.08, () => R.orbitDrag());
-  at(2.72, () => R.setHead('01 — ORBIT', 'DRAG TO TURN IT.', 'Every pixel stays sharp at every angle.'));
-  at(3.42, () => R.setHead('02 — ZOOM', 'SCROLL TO GET CLOSER.', 'Preview the whole instrument.'));
-  at(3.46, () => R.wheel(-320));
-  at(3.72, () => R.wheel(-240));
-  at(4.0, () => { try { window.mantis.view(0); } catch {} });
-  at(4.04, () => R.setHead('03 — DISASSEMBLY', '61 PARTS.', 'Every part has a purpose.'));
-  at(4.25, () => R.cursorToSel('#act-explode', 250));
-  at(4.52, () => R.press('#act-explode'));
-  at(5.82, () => R.setHead('03 — ASSEMBLY', 'PUT IT BACK.', 'Toleranced to the hundredth.'));
-  at(5.94, () => R.press('#act-explode'));
-  at(7.30, () => R.cursorHide());
-  at(8.0, () => { theme(0); R.setHead('04 — SIX FINISHES', 'SIX FINISHES.', '01 / MANTIS — VERDANT STANDARD'); R.flash(.13, 260); });
-  at(8.5, () => { theme(1); R.setSub('02 / SCORCHED — DESERT ISSUE'); R.flash(.12, 180); });
-  at(9.0, () => { theme(2); R.setSub('03 / BLACKOUT — NIGHT OPERATIONS'); R.flash(.12, 180); });
-  at(9.5, () => { theme(3); R.setSub('04 / POLAR — ARCTIC ISSUE'); R.flash(.12, 180); });
-  at(10.0, () => { theme(4); R.setSub('05 / ORCHID — CHROMATIC SERIES'); R.flash(.12, 180); });
-  at(10.5, () => { theme(5); R.setSub('06 / GOLD — COMMANDER\'S EDITION'); R.flash(.12, 180); });
-  at(11.0, () => { theme(0); R.setSub('01 / MANTIS — VERDANT STANDARD'); R.flash(.12, 220); });
-  at(11.36, () => R.setSub('ONE INSTRUMENT. SIX ANSWERS.'));
-  at(12.0, () => R.setHead('05 — LOADOUT', '5 MODULES.', 'Laser · Light · Suppressor · Prism · Drum'));
-  at(12.42, () => R.cursorToSel('[data-load="suppressor"]', 210));
-  at(12.72, () => R.press('[data-load="suppressor"]'));
-  at(12.84, () => R.cursorToSel('[data-load="prism"]', 180));
-  at(13.05, () => R.press('[data-load="prism"]'));
-  at(13.17, () => R.cursorToSel('[data-load="drum"]', 180));
-  at(13.38, () => R.press('[data-load="drum"]'));
-  at(13.50, () => R.cursorToSel('[data-load="light"]', 180));
-  at(13.71, () => R.press('[data-load="light"]'));
-  at(14.17, () => R.cursorHide());
-  at(14.25, () => { theme(5); try { window.mantis.loadout(['laser', 'light', 'suppressor', 'prism', 'drum'], true); } catch {} R.setHead('05 — LOADOUT', 'MAKE IT YOURS.', 'Every finish. Every module. Your rules.'); R.flash(.13, 320); });
-  at(15.22, () => { try { window.mantis.view(2); } catch {} R.setHead('06 — FIELD TEST', '720 RPM.', '6.8×43 SPC. Zero hesitation.'); });
-  at(16.0, () => { fire(); R.setHead('06 — FIELD TEST', 'NO GLINT.', '720 rounds per minute.'); });
-  at(16.14, fire); at(16.28, fire);
-  at(16.56, () => { try { window.mantis.view(1); } catch {} });
-  at(17.0, () => { fire(); R.setHead('06 — FIELD TEST', 'NO TRAIL.', 'Every round leaves a mark.'); });
-  at(17.14, fire);
-  at(17.56, () => { try { window.mantis.view(0); } catch {} });
-  at(18.0, () => { fire(); R.setHead('06 — FIELD TEST', 'NO SECOND CHANCE.', '3.18 kg. Zero excuses.'); });
-  at(18.14, fire); at(18.28, fire);
-  at(18.56, () => { try { window.mantis.view(3); } catch {} });
-  at(19.0, () => { fire(); R.setHead('06 — FIELD TEST', '600 METRES.', 'Unforgiving by design.'); });
-  at(19.42, () => { try { window.mantis.view(0); } catch {} });
-  at(20.0, () => R.setHead('07 — RELOAD', 'SWAP THE DRUM.', '30 ↔ 60 rounds. Hit R.'));
-  at(20.12, () => R.cursorToSel('#act-reload', 220));
-  at(20.42, () => R.press('#act-reload'));
-  at(20.86, () => R.cursorHide());
-  at(21.0, () => R.setHead('08 — CAMERA', '4 VIEWS.', 'Hero · Receiver · Muzzle · Magazine'));
-  [21.08, 21.42, 21.76, 22.10].forEach((t, i) => at(t, () => { try { document.querySelector(`[data-view="${(i + 1) % 4}"]`)?.click(); } catch {} }));
-  at(22.4, () => R.setHead('09 — FIELD MANUAL', 'EVERY NUMBER.', '12 specs. 6 finishes. 12 keys.'));
-  at(22.44, () => R.cursorToSel('#btn-manual', 250));
-  at(22.73, () => R.press('#btn-manual'));
-  at(22.96, () => R.hideHead());
-  at(23.02, () => R.tweenCursor(960, 500, 220));
-  at(23.20, () => R.scrollManual(470, 420));
-  at(23.52, () => R.scrollManual(880, 360));
-  at(23.62, () => R.press('#manual-close'));
-  at(23.70, () => R.cursorToSel('#btn-film', 230));
-  at(23.94, () => R.press('#btn-film'));
-  at(24.04, () => R.cursorHide());
-  at(24.02, () => { R.hideHead(); R.setPill('● INCLUDED — A 48-SECOND FIELD FILM'); });
-  at(28.0, () => { R.hidePill(); R.hideHead(); try { window.mantis.theme(0, true); window.mantis.loadout(['laser'], true); } catch {} end.classList.add('on'); R.cursorHide(); });
-  at(31.42, () => fade.classList.add('on'));
-
+  at(0.58, () => open.classList.add('is-out'));
+  at(0.72, () => { R.setHead('MANTIS FIELD ARMORY — M-07', 'DRAG. ZOOM. FIRE.', 'a 3D pixel-art rifle in your browser.'); R.flash(.1, 280); });
+  at(0.80, () => R.orbitDrag());
+  at(1.62, () => R.wheel(-320));
+  at(1.82, () => R.wheel(-240));
+  at(2.04, () => { try { window.mantis.view(0); } catch {} });
+  at(2.12, () => R.setHead('01 — EXPLODE', '61 PARTS.', 'click to take it apart.'));
+  at(2.30, () => R.cursorToSel('#act-explode', 190));
+  at(2.50, () => R.press('#act-explode'));
+  at(3.86, () => R.setHead('02 — ASSEMBLE', 'PUT IT BACK.', 'click again.'));
+  at(3.98, () => R.press('#act-explode'));
+  at(5.24, () => R.setHead('03 — FINISHES', '6 FINISHES.', '01 — MANTIS'));
+  at(5.30, () => { theme(0); R.setSub('01 — MANTIS'); R.flash(.12, 200); });
+  at(5.63, () => { theme(1); R.setSub('02 — SCORCHED'); R.flash(.12, 180); });
+  at(5.96, () => { theme(2); R.setSub('03 — BLACKOUT'); R.flash(.12, 180); });
+  at(6.29, () => { theme(3); R.setSub('04 — POLAR'); R.flash(.12, 180); });
+  at(6.62, () => { theme(4); R.setSub('05 — ORCHID'); R.flash(.12, 180); });
+  at(6.95, () => { theme(5); R.setSub('06 — GOLD'); R.flash(.12, 180); });
+  at(8.0, () => { try { window.mantis.view(2); } catch {} fire(); R.setHead('04 — FIELD TEST', '720 RPM.', '4 views · casings · smoke'); });
+  at(8.14, fire); at(8.28, fire);
+  at(8.55, () => { try { window.mantis.view(1); } catch {} });
+  at(9.0, fire);
+  at(9.46, () => { try { window.mantis.view(0); } catch {} });
+  at(10.0, fire);
+  at(10.46, () => { try { window.mantis.view(3); } catch {} });
+  at(11.0, fire);
+  at(11.06, () => R.setHead('05 — RELOAD', 'SWAP THE DRUM.', 'press R'));
+  at(11.08, () => R.cursorToSel('#act-reload', 190));
+  at(11.16, () => { try { window.mantis.view(0); } catch {} });
+  at(11.34, () => R.press('#act-reload'));
+  at(11.72, () => R.cursorHide());
+  at(12.0, () => R.setHead('06 — LOADOUT', '5 MODULES.', 'tap to fit'));
+  at(12.06, () => R.cursorToSel('[data-load="laser"]', 160));
+  at(12.28, () => R.press('[data-load="laser"]'));
+  at(12.42, () => R.cursorToSel('[data-load="suppressor"]', 130));
+  at(12.60, () => R.press('[data-load="suppressor"]'));
+  at(12.74, () => R.cursorToSel('[data-load="prism"]', 130));
+  at(12.92, () => R.press('[data-load="prism"]'));
+  at(13.04, () => R.cursorHide());
+  at(13.05, () => R.setHead('07 — REFERENCE', 'FIELD MANUAL.', 'specs · finishes · controls'));
+  at(13.08, () => R.cursorToSel('#btn-manual', 190));
+  at(13.28, () => R.press('#btn-manual'));
+  at(13.48, () => R.hideHead());
+  at(13.52, () => R.tweenCursor(960, 500, 160));
+  at(13.60, () => R.scrollManual(500, 280));
+  at(13.96, () => R.press('#manual-close'));
+  at(14.02, () => R.cursorToSel('#btn-film', 180));
+  at(14.20, () => R.press('#btn-film'));
+  at(14.30, () => { R.hideHead(); R.setPill('● 48-SECOND FIELD FILM — INCLUDED'); });
+  at(14.36, () => R.cursorHide());
+  at(20.0, () => { document.documentElement.style.setProperty('--accent', '#b9f07d'); document.documentElement.style.setProperty('--accent-hi', '#e3ffc2'); document.documentElement.style.setProperty('--accent-deep', '#20361f'); end.classList.add('on'); R.hidePill(); R.hideHead(); R.cursorHide(); });
+  at(23.42, () => fade.classList.add('on'));
   TL.sort((a, b) => a[0] - b[0]);
-  R.duration = 32.0;
+  R.duration = 24.0;
   R.start = async () => {
     try { await audio.play(); } catch (e) { console.warn('reel play', e); }
     let next = 0; const t0 = performance.now();
@@ -327,7 +312,7 @@ const audioStart = m1.epoch - m1.ct;
 console.log('reel audio started; click->audio', (audioStart - clickEpoch).toFixed(3), 's; frames', frames.length);
 
 // Everything in the reel is driven by the in-page audio clock; just let the outro play.
-await until(31.96); await sleep(240);
+await until(23.96); await sleep(220);
 
 await cdp.send('Page.stopScreencast').catch(() => {});
 await sleep(250);
@@ -357,7 +342,7 @@ execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error',
   '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-level', '4.2', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
   '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-t', String(DURATION), '-shortest', out], { stdio: 'inherit' });
 
-for (const [t, name] of [[8.85, 'reel-poster-mantis.jpg'], [14.8, 'reel-poster-gold.jpg'], [16.25, 'reel-poster-fire.jpg'], [29.2, 'reel-poster-end.jpg']]) {
+for (const [t, name] of [[1.22, 'reel-poster-mantis.jpg'], [7.70, 'reel-poster-gold.jpg'], [9.10, 'reel-poster-fire.jpg'], [21.0, 'reel-poster-end.jpg']]) {
   const idx = Math.min(TOTAL - 1, Math.round(t * FPS));
   copyFileSync(join(FR, `f_${String(idx).padStart(5, '0')}.jpg`), join(ROOT, 'film', name));
 }

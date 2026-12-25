@@ -10,7 +10,7 @@ WebGPU-рендер «hi-bit» пикселями, разборка, стрел�
 > **Исходники:** [github.com/npodgornyi/mantis-armory](https://github.com/npodgornyi/mantis-armory) · **Деплой:** [docs/DEPLOY.md](docs/DEPLOY.md)
 >
 > **Фильм:** [`film/mantis-field-film.mp4`](film/mantis-field-film.mp4) — 48 с, 1920×1080, 60 fps, H.264 + AAC 320k.  
-> **Рил для X (60 fps):** [`film/mantis-armory-reel.mp4`](film/mantis-armory-reel.mp4) — 32 с, 1920×1080, 60 fps, обзор всех возможностей; [постер](film/reel-poster-end.jpg) · [контакт-лист](film/reel-contact-sheet.jpg) · [готовые тексты поста](docs/TWEET.md).  
+> **Рил для X (60 fps):** [`film/mantis-armory-reel.mp4`](film/mantis-armory-reel.mp4) — 24 с, 1920×1080, 60 fps, быстрый обзор всех возможностей; [постер](film/reel-poster-end.jpg) · [контакт-лист](film/reel-contact-sheet.jpg) · [готовые тексты поста](docs/TWEET.md).  
 > **Постер:** [`film/poster-mantis.jpg`](film/poster-mantis.jpg) · **Арт-досье:** [`docs/DESIGN.md`](docs/DESIGN.md) · **Звук:** [`docs/SOUND.md`](docs/SOUND.md) · **QA:** [`docs/QA.md`](docs/QA.md)
 
 ![MANTIS — главный экран](screenshots/01-hero-mantis-1920.png)
@@ -68,6 +68,7 @@ WebGPU-рендер «hi-bit» пикселями, разборка, стрел�
 - **Мобильная раскладка** 390×844, `?webgl`-фолбэк, звук только после жеста, сохранение
   выбранного звука.
 - **Оригинальная партитура и фильм**, а не тишина/чужой трек.
+- **Синий лазер:** по запросу луч, flare, точка на стене и световой ореол перекрашены в электрический синий (`BLUE = [0.22, 0.56, 1.0]`); красной осталась только сетка коллиматора.
 - **Воспроизводимая проверка:** `tools/qa.mjs` (49 авто-проверок), `tools/qa-extra.mjs`,
   `tools/film-qa.mjs`, `tools/record-film.mjs`, JSON-отчёты в `docs/`.
 
@@ -168,12 +169,12 @@ WebGPU-рендер «hi-bit» пикселями, разборка, стрел�
   ошибок консоли.
 - **Адаптив:** 1440×900, 1280×720, 390×844 — без горизонтального скролла, оружие вписано
   в свободную зону, нижний док и кнопки в пределах экрана.
-- **Производительность:** 2.1–5.5 мс на кадр (замер `__flat.time(90)`), 60 fps в телеметрии.
+- **Производительность:** ≈2–5.5 мс на кадр (замер `__flat.time(90)`), 60 fps в телеметрии.
 - **Фолбэк:** `/?webgl` — рендер WebGL2, без ошибок; WebGPU по умолчанию.
 - **`prefers-reduced-motion`:** `is-calm`, без зерна/пульсаций, спокойный финал фильма.
 - **Фильм:** 20 контрольных точек по всем битам, 0 ошибок; полный прогон 48 с.
 - **Деплой:** GitHub Pages, HTTPS; [`docs/deploy-test.json`](docs/deploy-test.json) — 6/6 PASS (загрузка, аудио из-под подпути, тема, фильм, 0 ошибок/0 failed requests); workflow ≈ 40 с. См. [docs/DEPLOY.md](docs/DEPLOY.md).
-- **Рил для X:** 32.000 с · 1920×1080 · 60 fps · yuv420p · H.264 + AAC 320k; 1806 кадров screencast (56 fps) → 1920 кадров на 60 fps; аудио — монтаж скора `0–12 + 28–48 с` (lag 0 сэмплов, corr 0.9993); 33-кадровый контакт-лист, 4 постера, 0 ошибок.
+- **Рил для X:** 24.000 с · 1920×1080 · 60 fps · yuv420p · H.264 + AAC 320k; 1325 кадров screencast (54.68 fps) → 1440 кадров на 60 fps; аудио — высокоэнергетичный монтаж скора (`8–12 + 28–48 с`, −13.4 LUFS, lag 0, corr 0.9990–0.9994); 32-кадровый контакт-лист, 4 постера, 0 ошибок.
 - **Сборка:** `npm run build` — статический `dist/`; production-превью проверено на 4190.
 
 **Честные ограничения:** проверялось в Chrome (WebGPU + WebGL2); Safari/Firefox с WebGPU
@@ -197,9 +198,9 @@ WebGPU-рендер «hi-bit» пикселями, разборка, стрел�
 ## Прайс в токенах
 
 Фактический объём и рекомендуемый прайс — в [`docs/PRICING.md`](docs/PRICING.md).
-Коротко: **175M токенов all-in** за повтор такого пакета; себестоимость этого проекта —
-≈158M токенов по логу DSH (406 вызовов модели, 2 субагента; 5.35M нового ввода, 1.02M вывода,
-151.15M чтения из кэша). Если считать только новые input+output без кэша — 6.37M.
+Коротко: **225M токенов all-in** за повтор такого пакета; себестоимость этого проекта —
+≈185M токенов по логу DSH (440 вызовов модели, 2 субагента; 8.35M нового ввода, 1.08M вывода,
+173.76M чтения из кэша). Если считать только новые input+output без кэша — 9.43M.
 
 ## Запуск
 
@@ -218,7 +219,7 @@ npm run qa             # 49 проверок + screenshots/ + docs/qa-results.js
 node tools/qa-extra.mjs  # WebGL fallback + prefers-reduced-motion
 node tools/film-qa.mjs   # 20 точек по фильму
 npm run film           # 48s фильм 1080p60 → film/mantis-field-film.mp4
-node tools/record-reel.mjs  # 32s рил 1080p60 → film/mantis-armory-reel.mp4
+node tools/record-reel.mjs  # 24s рил 1080p60 → film/mantis-armory-reel.mp4
 node tools/deploy-test.mjs  # smoke-тест живого GitHub Pages
 ```
 
