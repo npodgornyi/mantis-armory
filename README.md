@@ -5,10 +5,12 @@
 WebGPU-рендер «hi-bit» пикселями, разборка, стрельба, 48-секундный фильм с оригинальной музыкой
 и полевое руководство.
 
-> **Запущено прямо сейчас:** **http://localhost:4190/**  
-> Стабильный production-превью на этой машине (`vite preview`, порт 4190).
+> **Онлайн (GitHub Pages, бесплатно):** **https://npodgornyi.github.io/mantis-armory/**  
+> **Локально сейчас:** **http://localhost:4190/** (`vite preview`, production-сборка)  
+> **Исходники:** [github.com/npodgornyi/mantis-armory](https://github.com/npodgornyi/mantis-armory) · **Деплой:** [docs/DEPLOY.md](docs/DEPLOY.md)
 >
 > **Фильм:** [`film/mantis-field-film.mp4`](film/mantis-field-film.mp4) — 48 с, 1920×1080, 60 fps, H.264 + AAC 320k.  
+> **Рил для X (60 fps):** [`film/mantis-armory-reel.mp4`](film/mantis-armory-reel.mp4) — 32 с, 1920×1080, 60 fps, обзор всех возможностей; [постер](film/reel-poster-end.jpg) · [контакт-лист](film/reel-contact-sheet.jpg) · [готовые тексты поста](docs/TWEET.md).  
 > **Постер:** [`film/poster-mantis.jpg`](film/poster-mantis.jpg) · **Арт-досье:** [`docs/DESIGN.md`](docs/DESIGN.md) · **Звук:** [`docs/SOUND.md`](docs/SOUND.md) · **QA:** [`docs/QA.md`](docs/QA.md)
 
 ![MANTIS — главный экран](screenshots/01-hero-mantis-1920.png)
@@ -170,6 +172,8 @@ WebGPU-рендер «hi-bit» пикселями, разборка, стрел�
 - **Фолбэк:** `/?webgl` — рендер WebGL2, без ошибок; WebGPU по умолчанию.
 - **`prefers-reduced-motion`:** `is-calm`, без зерна/пульсаций, спокойный финал фильма.
 - **Фильм:** 20 контрольных точек по всем битам, 0 ошибок; полный прогон 48 с.
+- **Деплой:** GitHub Pages, HTTPS; [`docs/deploy-test.json`](docs/deploy-test.json) — 6/6 PASS (загрузка, аудио из-под подпути, тема, фильм, 0 ошибок/0 failed requests); workflow ≈ 40 с. См. [docs/DEPLOY.md](docs/DEPLOY.md).
+- **Рил для X:** 32.000 с · 1920×1080 · 60 fps · yuv420p · H.264 + AAC 320k; 1806 кадров screencast (56 fps) → 1920 кадров на 60 fps; аудио — монтаж скора `0–12 + 28–48 с` (lag 0 сэмплов, corr 0.9993); 33-кадровый контакт-лист, 4 постера, 0 ошибок.
 - **Сборка:** `npm run build` — статический `dist/`; production-превью проверено на 4190.
 
 **Честные ограничения:** проверялось в Chrome (WebGPU + WebGL2); Safari/Firefox с WebGPU
@@ -179,6 +183,23 @@ WebGPU-рендер «hi-bit» пикселями, разборка, стрел�
 не дублировать акценты), а в браузере фильм звучит со всеми SFX сцены.
 
 ---
+
+## Деплой
+
+Онлайн-версия: **https://npodgornyi.github.io/mantis-armory/** (GitHub Pages, бесплатно, HTTPS).
+Пуш в `main` → GitHub Actions `npm ci && npm run build` → `actions/deploy-pages`; конфиг —
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml). Сайт работает на подпути
+`/mantis-armory/`: ассеты относительные, аудио резолвится от `document.baseURI`, OG-карточка —
+`public/og.jpg`. Проверка: [`docs/deploy-test.json`](docs/deploy-test.json),
+[`screenshots/22-live-github-pages-1280.png`](screenshots/22-live-github-pages-1280.png).
+Подробности, передеплой и форк — [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+## Прайс в токенах
+
+Фактический объём и рекомендуемый прайс — в [`docs/PRICING.md`](docs/PRICING.md).
+Коротко: **175M токенов all-in** за повтор такого пакета; себестоимость этого проекта —
+≈151M токенов по логу DSH (398 вызовов модели, 2 субагента; 5.34M нового ввода, 1.02M вывода,
+144.89M чтения из кэша). Если считать только новые input+output без кэша — 6.36M.
 
 ## Запуск
 
@@ -196,7 +217,9 @@ QA и запись:
 npm run qa             # 49 проверок + screenshots/ + docs/qa-results.json
 node tools/qa-extra.mjs  # WebGL fallback + prefers-reduced-motion
 node tools/film-qa.mjs   # 20 точек по фильму
-npm run film           # 1080p60 MP4 → film/mantis-field-film.mp4 (~4 мин)
+npm run film           # 48s фильм 1080p60 → film/mantis-field-film.mp4
+node tools/record-reel.mjs  # 32s рил 1080p60 → film/mantis-armory-reel.mp4
+node tools/deploy-test.mjs  # smoke-тест живого GitHub Pages
 ```
 
 Нужен Node 20.19+ и Chrome/Edge с WebGPU (или WebGL2 — `?webgl`). Внешние сети и сервисы

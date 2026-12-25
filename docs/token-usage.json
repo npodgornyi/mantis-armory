@@ -1,0 +1,44 @@
+{
+  "asOf": "2026-12-25T18:12+03:00",
+  "method": "sum of per-call totalTokens (inputTokens + cacheReadTokens + outputTokens) in DSH session logs; lead session + two subagent sessions; snapshot copies and other projects excluded",
+  "breakdown": {
+    "lead": {
+      "calls": 240,
+      "inputTokens": 3829555,
+      "outputTokens": 468781,
+      "cacheReadTokens": 100641024,
+      "totalTokens": 104939360
+    },
+    "gun-engineer": {
+      "calls": 117,
+      "inputTokens": 1324674,
+      "outputTokens": 276193,
+      "cacheReadTokens": 34377344,
+      "totalTokens": 35978211
+    },
+    "sound-designer": {
+      "calls": 41,
+      "inputTokens": 190604,
+      "outputTokens": 270732,
+      "cacheReadTokens": 9874688,
+      "totalTokens": 10336024
+    }
+  },
+  "total": {
+    "calls": 398,
+    "inputTokens": 5344833,
+    "outputTokens": 1015706,
+    "cacheReadTokens": 144893056,
+    "totalTokens": 151253595
+  },
+  "freshInputPlusOutput": 6360539,
+  "recommendedPrice": {
+    "fullPackage": 175000000,
+    "armory": 100000000,
+    "film48": 40000000,
+    "reel32": 25000000,
+    "score": 15000000,
+    "qaDeploy": 10000000
+  },
+  "note": "Recalculated at docs writing time; final session usage may be a little higher."
+}

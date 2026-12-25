@@ -8,3 +8,6 @@ film/_capture/
 film/_frames/
 film/_check/
 .DS_Store
+film/_reel-capture/
+film/_reel-frames/
+film/_reelcheck/

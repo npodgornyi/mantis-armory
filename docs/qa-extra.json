@@ -18,12 +18,12 @@
         "Magazine"
       ],
       "parts": 61,
-      "az": 26,
+      "az": 24,
       "zoom": 1,
       "sound": false
     },
-    "ms": 28159,
-    "loadMs": 28172,
+    "ms": 9334,
+    "loadMs": 9338,
     "errors": []
   },
   "reduced": {

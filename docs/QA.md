@@ -34,7 +34,7 @@ Playwright-core, 1920×1080, macOS). Машинные отчёты лежат р
 **Орбита и зум (реальные события мыши)**
 - drag по canvas: азимут `27° → 359°`, `view = -1` (свободный ракурс);
 - wheel: `zoom 1 → 1.51`; после `view 0` — снова 1.0; 
-- кадр: `__flat.time(90) = 2.12 ms/frame` на production-сборке (в dev-прогоне 4.8–5.5 ms;
+- кадр: `__flat.time(90) = 2.77 ms/frame` на production-сборке (в предыдущих прогонах 2.1–5.5 ms;
   разброс — от фоновой нагрузки headless-GPU). Телеметрия интерфейса показывает 60 fps.
 
 **Шесть финишей**
@@ -149,7 +149,54 @@ Playwright-core, 1920×1080, macOS). Машинные отчёты лежат р
   `film/poster-gold.jpg`, `film/poster-finale.jpg`.
 - Запись запускается `npm run film`; при --keep остаются `_capture/` и `_frames/`.
 
-## 6. Что осталось / ограничения
+## 6. Деплой (GitHub Pages, бесплатно)
+
+- **Live:** https://npodgornyi.github.io/mantis-armory/ · **repo:** https://github.com/npodgornyi/mantis-armory
+  (public, MIT) · HTTPS включён.
+- Workflow [`.github/workflows/pages.yml`](../.github/workflows/pages.yml): push в `main` → `npm ci`
+  → `npm run build` → `upload-pages-artifact` → `deploy-pages`; Pages включён в режиме
+  `build_type: workflow`. Первый run `51796809652` — success, 39 с.
+- `node tools/deploy-test.mjs` → **6/6 PASS**, `docs/deploy-test.json`,
+  `screenshots/22-live-github-pages-1280.png`, `23-live-film-1280.png`:
+  загрузка с подпути `/mantis-armory/`, `score.src` и `ambient.src` резолвятся в
+  `.../mantis-armory/audio/...`, переключение на SCORCHED + `prism`, фильм играет со звуком
+  (`ct=2.56`, `paused=false`), **0** ошибок консоли, **0** упавших сетевых запросов.
+- `curl -I` → `HTTP/2 200`; `og.jpg` → `HTTP/2 200`, `image/jpeg`.
+- До пуша подпуть проверен локально (`http://localhost:4191/mantis-armory/`): `document.baseURI`
+  и все аудио-URL корректны. Это подтверждает, что `base: './'` + `document.baseURI` работают.
+- Подробности и передеплой — [`DEPLOY.md`](DEPLOY.md).
+
+## 7. Рил для X — 32.000 с, 1920×1080, 60 fps
+
+Файл: [`../film/mantis-armory-reel.mp4`](../film/mantis-armory-reel.mp4) ·
+[`../film/reel-recording.json`](../film/reel-recording.json) ·
+[`../film/reel-cues.json`](../film/reel-cues.json) ·
+[`../film/reel-contact-sheet.jpg`](../film/reel-contact-sheet.jpg) (33 кадра) ·
+постеры `reel-poster-{mantis,gold,fire,end}.jpg`.
+
+- **Формат:** 32.000 с; 1920×1080; **60 fps** CFR; H.264 High, yuv420p, BT.709, CRF16;
+  **55 904 856 байт (53.3 МиБ)**, 13.98 Мбит/с; AAC-LC 320k, 48 kHz stereo;
+  `SHA-256 = 205ee8e7cd42dcf18e69f8a3d4248295d9e29c541c08b593c36d2add6a0dd058`.
+- **Захват:** CDP screencast (JPEG q88, реальные таймстемпы) — **1806 кадров за 32.249 с = 56 fps**,
+  раскладка на точную сетку 60 fps × 32 с = **1920 кадров**. 0 ошибок консоли/pageerror.
+- **Звук:** `reel-score.wav` = монтаж `score.wav`: `[0–12 с] + [28–48 с]` с 10 мс сглаживанием
+  на стыке; 32.000 с; −14.2 LUFS, TP −1.2 dBFS. Декодированная дорожка MP4 против WAV:
+  **lag 0 сэмплов**, корреляция **0.99932**.
+- **Сценарий (33 контрольных кадра):** 0–2 прелюдия; 2–4.4 drag-орбита + wheel-зум;
+  4.4–8 EXPLODE → 61 PARTS → сборка; 8–11 шесть финишей каждые 0.5 с; 12–14.2 клики
+  четырёх модулей → 5 MODULES; 14.25 GOLD + все модули → MAKE IT YOURS; 16–19
+  очередь с акцентами на 16/17/18/19 с + четыре ракурса; 20.4 перезарядка; 21–22.4
+  четыре VIEWS; 22.7 Field Manual (скролл по спецификации/финишам); 23.94 48-секундный
+  фильм (прелюдия → exploded-сцена); 28.0 финальная карточка с URL и телефоном; 31.42 fade.
+- **Все действия** (drag, wheel, клики, скролл, reload, manual, film) выполняются в самой
+  странице по аудио-часу (PointerEvent/WheelEvent и `.click()` по тем же обработчикам);
+  оверлей-курсор, ripple, титры, flash и таймлайн — тоже в странице. Поэтому рассинхрона
+  между видео и звуком нет.
+- **Вручную просмотрены** кадры в 33 точках + 10 дополнительных (перезарядка 20.3–21.0,
+  скролл мануала, финальный fade). Известная мелочь: на 23.2 с титр «EVERY NUMBER.»
+  ещё наполовину растворяется поверх открывающегося мануала; это переход, не баг.
+
+## 8. Что осталось / ограничения
 
 - **Браузеры:** проверено в Chrome (WebGPU и WebGL2 через `?webgl`). Safari/Firefox с WebGPU
   не проверялись; WebGL2-фолбэк требует немного больше времени на первый запуск.

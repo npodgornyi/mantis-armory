@@ -1,0 +1,44 @@
+{
+  "audioStart": 1798210800.008993,
+  "clickEpoch": 1798210799.95,
+  "frames": 1806,
+  "captureSpan": 32.249,
+  "captureFps": 56,
+  "mapped": 1920,
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "duration": 32,
+  "errors": [],
+  "recordedAt": "2026-12-25T15:00:33.099Z",
+  "output": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "60/1",
+        "avg_frame_rate": "60/1",
+        "bit_rate": "13638256"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "bit_rate": "324800"
+      }
+    ],
+    "format": {
+      "duration": "32.000000",
+      "size": "55904856",
+      "bit_rate": "13976214"
+    },
+    "sha256": "205ee8e7cd42dcf18e69f8a3d4248295d9e29c541c08b593c36d2add6a0dd058",
+    "bytes": 55904856
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "url": "https://npodgornyi.github.io/mantis-armory/",
+  "errors": [],
+  "failed": [],
+  "checks": {
+    "live: boot on GitHub Pages subpath": {
+      "ok": true,
+      "detail": ""
+    },
+    "live: audio URLs resolve under /mantis-armory/": {
+      "ok": true,
+      "detail": "https://npodgornyi.github.io/mantis-armory/audio/score.mp3"
+    },
+    "live: finish switch works": {
+      "ok": true,
+      "detail": "[\"prism\",\"laser\"]"
+    },
+    "live: film plays with score from subpath": {
+      "ok": true,
+      "detail": "{\"hidden\":false,\"clock\":\"00:02\",\"ct\":2.56,\"paused\":false}"
+    },
+    "live: no console/page errors": {
+      "ok": true,
+      "detail": ""
+    },
+    "live: no failed network requests": {
+      "ok": true,
+      "detail": ""
+    }
+  },
+  "info": {
+    "url": "https://npodgornyi.github.io/mantis-armory/",
+    "score": "https://npodgornyi.github.io/mantis-armory/audio/score.mp3",
+    "ambient": "https://npodgornyi.github.io/mantis-armory/audio/ambient.mp3",
+    "og": "https://npodgornyi.github.io/mantis-armory/og.jpg",
+    "state": {
+      "ready": true,
+      "theme": 0,
+      "themeName": "MANTIS",
+      "loadout": [
+        "holo",
+        "laser"
+      ],
+      "apart": false,
+      "view": -1,
+      "views": [
+        "Hero",
+        "Receiver",
+        "Muzzle",
+        "Magazine"
+      ],
+      "parts": 61,
+      "az": 24,
+      "zoom": 1,
+      "sound": false
+    },
+    "title": "MANTIS — Field Armory · M-07 Modular Carbine"
+  },
+  "ok": true
+}

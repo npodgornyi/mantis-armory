@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T13:25:10.698Z",
+  "at": "2026-12-25T15:09:05.574Z",
   "viewport": "1920x1080",
   "checks": [
     {
@@ -25,7 +25,7 @@
     {
       "name": "drag orbits the rifle",
       "ok": true,
-      "detail": "27° -> 2° (view -1)"
+      "detail": "27° -> 3° (view -1)"
     },
     {
       "name": "wheel zooms the rifle",
@@ -240,7 +240,7 @@
     {
       "name": "measured frame cost < 6 ms",
       "ok": true,
-      "detail": "2.12 ms/frame"
+      "detail": "2.77 ms/frame"
     },
     {
       "name": "no console/page errors during the whole session",
@@ -301,7 +301,7 @@
       "light",
       "drum"
     ],
-    "msPerFrame": 2.12
+    "msPerFrame": 2.77
   },
   "failed": 0
 }
