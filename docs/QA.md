@@ -157,7 +157,7 @@ Playwright-core, 1920×1080, macOS). Машинные отчёты лежат р
   (public, MIT) · HTTPS включён.
 - Workflow [`.github/workflows/pages.yml`](../.github/workflows/pages.yml): push в `main` → `npm ci`
   → `npm run build` → `upload-pages-artifact` → `deploy-pages`; Pages включён в режиме
-  `build_type: workflow`. Финальный run `51805467936` — success, 34 с (коммит `048d1d2`); первый run `51796809652` — 39 с.
+  `build_type: workflow`. Финальный run `51818410600` — success, 34 с (коммит `5510d66`: синий лазер, 24с рил); `51805467936` — 34 с на `048d1d2`; первый `51796809652` — 39 с.
 - `node tools/deploy-test.mjs` → **6/6 PASS**, `docs/deploy-test.json`,
   `screenshots/22-live-github-pages-1280.png`, `23-live-film-1280.png`:
   загрузка с подпути `/mantis-armory/`, `score.src` и `ambient.src` резолвятся в
