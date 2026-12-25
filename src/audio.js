@@ -12,12 +12,13 @@ export function createAudio() {
   let api = null;
   const listeners = new Set();
 
-  const score = new Audio('/audio/score.mp3');
+  const asset = (p) => new URL(p, document.baseURI).href;
+  const score = new Audio(asset('audio/score.mp3'));
   score.preload = 'auto';
   score.volume = 0.94;
-  const click = new Audio('/audio/ui-click.wav');
+  const click = new Audio(asset('audio/ui-click.wav'));
   click.preload = 'auto'; click.volume = 0.42;
-  const ambient = new Audio('/audio/ambient.mp3');
+  const ambient = new Audio(asset('audio/ambient.mp3'));
   ambient.preload = 'auto';
   ambient.loop = true;
   ambient.volume = 0.255;

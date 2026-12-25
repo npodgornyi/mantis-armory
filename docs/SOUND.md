@@ -285,7 +285,7 @@ All four are stereo 48 kHz / 16-bit WAV, synthesized with the same engine, true-
 Requirements: Python 3.9+ with **numpy 2.0.2**, **scipy 1.13.1**, **Pillow 11.1.0**; **ffmpeg/ffprobe 8.0.1** (with libmp3lame) at `/opt/homebrew/bin` or on `PATH`. No network, no other assets.
 
 ```bash
-cd /Users/npodgornyy/Documents/deepseek-harness/default-workspace
+cd /path/to/workspace  # родительская папка, в которой лежит mantis-armory
 
 # 1) score: score.wav, score.mp3, cues.json, score-waveform.png, qa stems (optional)
 python3 mantis-armory/public/audio/generate_score.py \
