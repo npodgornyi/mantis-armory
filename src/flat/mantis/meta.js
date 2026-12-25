@@ -1,2 +1,1 @@
-// `drawn` only concerns the menu picture: it is scaled to fit the card. `page`: the colour before anything is drawn. `skin`: a class with the colours of its buttons (style.css). `icon`: the part of the 720 px menu picture (left, top, size) that small icons of its desktop app show.
-export default { id: 'mantis', name: 'Mantis', order: 7, tint: '#ffd76a', drawn: true, page: '#0e1013', skin: 'amber', icon: [60, 60, 600] };
+export default { id: 'mantis', name: 'Mantis M-07', order: 7, tint: '#8fd464', drawn: true, page: '#08140e', skin: 'amber', icon: [60, 60, 600] };

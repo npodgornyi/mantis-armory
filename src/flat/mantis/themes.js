@@ -1,13 +1,64 @@
-// The colours the gun can have. `ramps`: seven tones each, from dark to light, instead of those in look.js; what is not named stays (the laser is red and the lamp warm in all). `blocks`: the same for the look of blocks where it is painted in tones of its own. ray: colour of the light shafts. wall: see stage.js. ui: the buttons.
+// The six finishes of the MANTIS M-07. Order is also the order of the finish rail:
+// MANTIS, SCORCHED, BLACKOUT, POLAR, ORCHID, GOLD. Every finish changes the painted coat, the metal,
+// the wall, the light shafts and the pieces that come fitted by default.
 import { RAMPS, ramp } from './look.js';
 
-const theme = (name, dot, ramps, more) => ({ name, dot, ...more, ramps: { ...RAMPS, ...Object.fromEntries(Object.entries(ramps).map(([k, v]) => [k, ramp(v)])) }, blocks: Object.fromEntries(Object.entries({ ...ramps, ...more.blocks }).map(([k, v]) => [k, ramp(v)])) });
+const theme = (name, dot, ramps, more) => ({ name, dot, ...more, ramps: { ...RAMPS, ...Object.fromEntries(Object.entries(ramps).map(([k, v]) => [k, ramp(v)])) } });
+
+const GUN = '0b0d10 15191e 21272e 303841 45505c 667482 9dabb7';
+const RUBBER = '06080a 0c0f12 151a1f 232a31 343e47 515d69 7f8b96';
+const STEEL = '11171d 232e37 3a4955 5c6e7c 8799a7 bccbd4 f0f5f6';
+const BRASS = '2e190c 5b3213 8e521d be7d2d e6b24e f8db8b fff5da';
+const LAMP = '3a1806 702d0b a84812 d96b1c f3942c ffc05a ffeea8';
+
 export const THEMES = [
-  theme('Amber', '#efbb42', {}, { burn: '#ff9430', ray: [1, 0.87, 0.62], wall: { floor: '#22201b', far: '#12110f', line: '#080706', lineStrength: 0.62 }, ui: ['#3b2f16', '#ffd76a40', '#ffe3a0'], blocks: { amber: '3a1c22 6b3a34 9c5f3c c08a4c d9ac52 eecb63 f8e596', gun: '17171b 27272b 39393c 4b4b4c 5f5f5d 7b7b77 a9a9a2' } }), // the blocks are earthier than the pixel look, as painted by hand
-  theme('Pink', '#f58bb2', { amber: '3a0f28 6e1d47 ab3569 e05a90 f58bb2 fdbfd6 fff1f6', gun: '120c12 1f161e 2e222d 43343f 5d4b59 8c7787 d6c6d0', rubber: '0c080b 171015 241a22 362833 4d3b48 6d5967 9c8897' }, { burn: '#ff58ae', ray: [1, 0.76, 0.8], wall: { floor: '#261c21', far: '#150f12', line: '#090608', lineStrength: 0.62 }, ui: ['#40202f', '#ff9cc040', '#ffc9dc'] }),
-  // black all over: brass, barrel and label too. The wall is a little lighter, so that the outline stays clear; only laser and dots keep a colour
-  theme('Blackout', '#2c2f34', { amber: '060708 0d0e10 15171a 1f2125 2c2f35 4b5058 8d949e', gun: '040505 090a0b 0f1012 16181a 202226 34373d 646a73', rubber: '030304 070708 0b0c0d 111214 191b1e 292c30 484d54', steel: '08090a 101214 1a1c20 282b31 3b4048 666d78 b4bbc5', brass: '08090a 111316 1d2024 2e3238 484e57 777f8a c0c7d0', bone: '060708 0c0d0f 1d1f23 30343a 434850 5f666f 949ba5' }, { burn: '#ff7630', ray: [0.86, 0.92, 1], wall: { floor: '#303236', far: '#1b1c1f', line: '#0e0f11', lineStrength: 0.6 }, ui: ['#26282c', '#ffffff30', '#f0f2f5'] }),
-  theme('Purple', '#a874f2', { amber: '1d0f38 3a1d6d 5f34a6 8a57da ae83f3 d3b7fd f6eeff', gun: '0d0c14 181622 252232 353148 4b4664 78729a c7c2da', rubber: '08070d 110f18 1c1926 2b273a 3f3a52 5c5672 8b85a0' }, { burn: '#a860ff', ray: [0.8, 0.76, 1], wall: { floor: '#1f1c28', far: '#110f17', line: '#07060a', lineStrength: 0.62 }, ui: ['#2d2247', '#b48cff40', '#dcc8ff'] }),
-  // colours that change with the angle, on mother of pearl. decals: the second set, a name of its own, stars and a butterfly on the grip
-  theme('Prism', 'linear-gradient(135deg, #ff9fdc, #b79cff 35%, #7fdcff 65%, #c4ffc9)', { amber: '4b4562 7f7a9a aaa6c0 cfccde e6e4f0 f5f4fb ffffff', gun: '2b2840 4b4868 726f92 9c9aba c0bfd8 dfdfee ffffff', rubber: '14121f 211e31 312e47 45415f 5e5a7b 86829f bab7cd', bone: '1f1b33 454062 8783a8 c9c8de eceaf6 ffffff ffffff', brass: '3a2a4a 6b4d7c a478a8 d7a5c4 f3cfdc fdeaf0 ffffff' }, { film: true, decals: true, burn: '#74c8ff', ray: [0.82, 0.9, 1], wall: { floor: '#1f212b', far: '#101118', line: '#07070b', lineStrength: 0.62 }, ui: ['#2a3150', '#a8e6ff48', '#dcf4ff'] }),
+  theme('MANTIS', '#73d465', {
+    coat: '0b2114 153d24 255c32 3c8140 61a84a 96cf5a d6ef85', gun: GUN, rubber: RUBBER, steel: STEEL, brass: BRASS,
+    red: '2c080d 5c111c 8c1e27 c53033 e25a44 f89170 ffe4d4', lamp: LAMP, bone: '2a2720 514b3a 83795c b4a983 dbceaa f3e8c9 fffbea',
+  }, {
+    loadout: ['laser'], burn: '#baff76', ray: [0.72, 1, 0.8], dot: '#73d465', ui: ['#173d27', '#84e27655', '#c6f5a6'],
+    wall: { floor: '#123323', far: '#071810', line: '#020b07', lineStrength: 0.58, word: 'MANTIS', wordInk: '#6cc65c' },
+  }),
+  theme('SCORCHED', '#de9a3d', {
+    coat: '2a1a0e 4a2d15 71471d 9b6528 c48738 dbb05b f4d590', gun: GUN, rubber: RUBBER, steel: STEEL, brass: BRASS,
+    red: '33140a 671f0f 9e2b13 cf411d ec602c ff8b4d ffd49b', lamp: LAMP, bone: '2a231b 524435 83704f b49e75 d9c79c f2e4c2 fff8e0',
+  }, {
+    loadout: ['prism', 'laser'], burn: '#ffb24f', ray: [1, 0.84, 0.58], dot: '#de9a3d', ui: ['#4a2e12', '#ffc56955', '#ffe2a3'],
+    wall: { floor: '#3a2713', far: '#1a1008', line: '#090402', lineStrength: 0.56, word: 'SCORCHED', wordInk: '#e4a343' },
+  }),
+  theme('BLACKOUT', '#e33b34', {
+    coat: '07080a 0e1013 171a1e 23272c 343a41 535b65 8c96a2', gun: '040506 090a0c 111316 1b1e22 292d33 434952 717b85',
+    rubber: '030304 070708 0b0c0e 111214 191b1e 292c30 474d54', steel: '08090a 101214 1a1c20 282b31 3b4048 666d78 b4bbc5',
+    brass: '24170d 4a2e16 73481e 9d6728 c58b3e e4b866 f7e5a5', red: '3a0608 6d0b0d a71310 e0211a ff3b28 ff7452 ffd1b4',
+    lamp: '3a0608 6d0b0d a71310 e0211a ff3b28 ff7452 ffd1b4', bone: '1d1d1b 3c3b35 666252 938d73 bdb698 e4ddc3 fff9e5',
+  }, {
+    loadout: ['suppressor', 'light'], burn: '#ff5a3c', ray: [1, 0.62, 0.56], dot: '#e33b34', ui: ['#44141b', '#ff6c5a55', '#ffc6b8'],
+    wall: { floor: '#381017', far: '#180609', line: '#090203', lineStrength: 0.6, word: 'BLACKOUT', wordInk: '#ff483b' },
+  }),
+  theme('POLAR', '#69bfe3', {
+    coat: '24333c 415a66 688792 98b7c1 c3d9df e7f2f4 ffffff', gun: '0d1722 172939 273e52 3e596d 5d798d 8aa6b6 c5d8e2',
+    rubber: '0a1016 131c24 1d2a35 2c3c49 415566 5e7687 93a7b5', steel: '121a21 23313c 3c5362 5e7a8b 8ca7b7 bfd2dc f4fafc',
+    brass: BRASS, red: '3a0c0d 701517 a5221f db3527 fa5a3b ff8e64 ffd7b2', lamp: LAMP, bone: '2a2c2e 55595c 8a8f91 b6b9ba dadbda f1f1ec ffffff',
+  }, {
+    loadout: ['prism', 'suppressor'], burn: '#9be8ff', ray: [0.8, 0.93, 1], dot: '#69bfe3', ui: ['#1c425a', '#8bd8fa55', '#c8f3ff'],
+    wall: { floor: '#1d3f55', far: '#0a1d2b', line: '#030b12', lineStrength: 0.58, word: 'POLAR', wordInk: '#8ed8ef' },
+  }),
+  theme('ORCHID', 'linear-gradient(135deg, #ffb0dd, #a994ff 40%, #84dcff 70%, #d8ffd0)', {
+    coat: '372e57 5d5180 8d82ac b6aecd d5d1e9 eeecfa ffffff', gun: '211d3b 36305b 514b7a 6a6592 8686ad a7a8c8 d7d8ee',
+    rubber: '120f22 1e1a31 2e2947 423c5e 5d5679 7e7898 b1acc6', steel: '1a1b2f 2c3048 454b68 646d8c 8b96b3 b9c2d9 eef3ff',
+    brass: '3a2944 6c4b76 a17ba7 d6add0 f1d3e7 fff1fb ffffff', red: '3a0f2e 751a48 b52b6f e24187 fb6da5 ff9dc4 ffe5f0',
+    lamp: '3a1d3b 75335d b35b86 e188a4 f5b5b9 ffd9c7 fff5e8', bone: '2a2540 4c4466 7e7598 b2aace d8d2e8 f0edf7 ffffff',
+  }, {
+    loadout: ['laser', 'light'], burn: '#ef9bff', ray: [1, 0.82, 1], dot: 'linear-gradient(135deg, #ffb0dd, #a994ff 40%, #84dcff 70%, #d8ffd0)', film: true, ui: ['#3a2457', '#d79bff55', '#f0cfff'],
+    wall: { floor: '#2b1842', far: '#120a21', line: '#06030c', lineStrength: 0.58, word: 'ORCHID', wordInk: '#dc86f1' },
+  }),
+  theme('GOLD', '#e9bd39', {
+    coat: '2b1b05 55370a 875d11 b88519 d9aa2b f2cf53 fff1a1', gun: '07130d 102419 1d3524 2e4c32 446644 678b67 9fb89d',
+    rubber: '0b0e0a 151a13 22291f 303b2c 46523f 63705b 929d87', steel: '191a11 322f1c 544f2b 807841 abb279 d7d5a0 f6f3d1',
+    brass: '3a2406 6f480c a56c12 d3921d edb937 fbdf74 fff8c2', red: '35140a 6f260d a83b11 d9561c f1782b ffa458 ffdca8',
+    lamp: LAMP, bone: '2e291c 5a4e36 8f7b54 bfac7a e2d2a4 f7edcf fffbef',
+  }, {
+    loadout: ['drum', 'light'], burn: '#ffd557', ray: [1, 0.89, 0.5], dot: '#e9bd39', ui: ['#5c460d', '#ffe17655', '#fff0ad'],
+    wall: { floor: '#6b5315', far: '#2d2207', line: '#0d0902', lineStrength: 0.55, word: 'GOLD', wordInk: '#ffe46b' },
+  }),
 ];

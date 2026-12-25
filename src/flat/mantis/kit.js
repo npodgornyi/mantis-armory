@@ -1,13 +1,20 @@
 import { smooth } from '../forge.js';
-import { BORE, CAN } from './model.js';
+import { BORE, CAN, MUZZLE } from './model.js';
 
-// The parts that can be put on. `rail`: two of them share it, one drives the other out. at(u): how it lies while it comes (u from 0, far away, to 1, in place). It is small at first and grows out of its `tip`,
-// the end that points where it came from, so that it leaves in its own direction and never shrinks into the gun
-const gap = (u, close) => (u > 0.74 ? close * (1 - ((u - 0.74) / 0.26) ** 2.2) : close + (1 - close) * ((0.74 - u) / 0.74) ** 2), rail = (u) => { const g = gap(u, 0.07); return { p: [3.1 * g, -0.5 * g * g, 0], z: -0.12 * g * g }; }; // shoots up to a hand's breadth from its place and is pushed home; the same way back, faster
+// A part that can be fitted. u goes 0 (far away) to 1 (home). gap: it shoots up to a hand's breadth from its seat,
+// then is pushed home; the same way back, faster. `rail`: two parts share a seat and drive one another out.
+const gap = (u, close) => (u > 0.74 ? close * (1 - ((u - 0.74) / 0.26) ** 2.2) : close + (1 - close) * ((0.74 - u) / 0.74) ** 2);
+
 export const KIT = [
-  { id: 'holo', name: 'Holo sight (H)', key: 'h', icon: 'holo', spot: [-1.2, 2.0, 0.6], tip: [-1.1, 2.75, 0], at: (u) => { const g = gap(u, 0.09); return { p: [-0.3 * g, 2.6 * g, 0], z: 0.2 * g * g }; } },
-  { id: 'laser', name: 'Laser (L)', key: 'l', icon: 'laser', rail: true, spot: [2.6, -0.4, 0.5], tip: [3.74, -0.6, 0], at: rail },
-  { id: 'light', name: 'Flashlight (F)', key: 'f', icon: 'lamp', rail: true, spot: [2.6, -0.4, 0.5], tip: [3.82, -0.64, 0], at: rail },
-  { id: 'can', name: 'Silencer (S)', key: 's', icon: 'can', spot: [4.3, 1.1, 0.5], tip: [CAN, BORE, 0], slow: 1.4, at: (u) => ({ p: [3 * gap(u, 0.12), 0, 0], x: -8 * (1 - smooth(0.5, 1, u)) }) }, // flies up to the thread and is screwed on
-  { id: 'mag', name: 'Long magazine (M)', key: 'm', icon: 'mag' }, // changed against the short one, see `swap`
+  { id: 'holo', name: 'Holo sight (H)', key: 'h', icon: 'holo', rail: true, spot: [1.08, 1.96, 0.44], tip: [1.08, 1.92, 0],
+    at: (u) => { const g = gap(u, 0.09); return { p: [-0.16 * g, 2.6 * g, 0], z: 0.18 * g * g }; } },
+  { id: 'prism', name: 'Prism scope (P)', key: 'p', icon: 'target', rail: true, slow: 1.05, spot: [1.08, 1.96, 0.44], tip: [1.08, 1.92, 0],
+    at: (u) => { const g = gap(u, 0.1); return { p: [0.1 * g, 3.3 * g, 0], z: -0.14 * g * g }; } },
+  { id: 'laser', name: 'Laser (L)', key: 'l', icon: 'laser', spot: [5.55, 2.1, 0.52], tip: [5.55, 1.92, 0],
+    at: (u) => { const g = gap(u, 0.09); return { p: [0.3 * g, 1.5 * g, 0], z: 0.14 * g * g }; } },
+  { id: 'light', name: 'Weapon light (F)', key: 'f', icon: 'lamp', spot: [6.1, 0.65, 0.48], tip: [6.05, 0.72, 0],
+    at: (u) => { const g = gap(u, 0.09); return { p: [0.25 * g, -1.25 * g, 0], z: -0.12 * g * g }; } },
+  { id: 'can', name: 'Suppressor (S)', key: 's', icon: 'can', slow: 1.4, spot: [9.5, BORE, 0.52], tip: [MUZZLE, BORE, 0],
+    at: (u) => ({ p: [2.8 * gap(u, 0.12), 0, 0], x: -7 * (1 - smooth(0.45, 1, u)) }) },
+  { id: 'mag', name: 'Drum magazine (M)', key: 'm', icon: 'mag' },
 ], COMES = 0.4, GOES = 0.27;

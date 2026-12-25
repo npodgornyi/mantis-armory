@@ -1,0 +1,480 @@
+{
+  "title": "MANTIS FIELD ARMORY — Original Score",
+  "version": "1.0",
+  "bpm": 120,
+  "bars": 24,
+  "beatsPerBar": 4,
+  "beat": 0.5,
+  "bar": 2.0,
+  "duration": 48.0,
+  "timeSignature": "4/4",
+  "key": "D minor / D Phrygian (D–Eb–F–G–A–Bb–C)",
+  "sampleRate": 48000,
+  "channels": 2,
+  "bitDepth": 16,
+  "files": {
+    "wav": "score.wav",
+    "mp3": "score.mp3",
+    "waveform": "score-waveform.png",
+    "ambient": "ambient.mp3",
+    "stingers": [
+      "theme-hit.wav",
+      "transition.wav",
+      "finale.wav",
+      "ui-click.wav"
+    ]
+  },
+  "themes": [
+    {
+      "index": 0,
+      "name": "MANTIS",
+      "t": 8.0,
+      "color": "#A6E84C"
+    },
+    {
+      "index": 1,
+      "name": "SCORCHED",
+      "t": 12.0,
+      "color": "#FF7A33"
+    },
+    {
+      "index": 2,
+      "name": "BLACKOUT",
+      "t": 16.0,
+      "color": "#8D88FF"
+    },
+    {
+      "index": 3,
+      "name": "POLAR",
+      "t": 20.0,
+      "color": "#67DFFF"
+    },
+    {
+      "index": 4,
+      "name": "ORCHID",
+      "t": 24.0,
+      "color": "#F07BFF"
+    },
+    {
+      "index": 5,
+      "name": "GOLD",
+      "t": 28.0,
+      "color": "#FFD45C"
+    }
+  ],
+  "shots": [
+    32.0,
+    33.0,
+    34.0,
+    35.0
+  ],
+  "sections": [
+    {
+      "t": 0.0,
+      "end": 2.0,
+      "name": "intro",
+      "label": "INTRO",
+      "theme": null,
+      "color": "#9EAF97",
+      "chord": null
+    },
+    {
+      "t": 2.0,
+      "end": 4.0,
+      "name": "reveal",
+      "label": "REVEAL",
+      "theme": null,
+      "color": "#C6D4B7",
+      "chord": null
+    },
+    {
+      "t": 4.0,
+      "end": 8.0,
+      "name": "assemble",
+      "label": "ASSEMBLE",
+      "theme": null,
+      "color": "#DFF0A2",
+      "chord": null
+    },
+    {
+      "t": 8.0,
+      "end": 12.0,
+      "name": "theme:mantis",
+      "label": "MANTIS",
+      "theme": 0,
+      "color": "#A6E84C",
+      "chord": "Dm"
+    },
+    {
+      "t": 12.0,
+      "end": 16.0,
+      "name": "theme:scorched",
+      "label": "SCORCHED",
+      "theme": 1,
+      "color": "#FF7A33",
+      "chord": "Dm-F-Bb"
+    },
+    {
+      "t": 16.0,
+      "end": 20.0,
+      "name": "theme:blackout",
+      "label": "BLACKOUT",
+      "theme": 2,
+      "color": "#8D88FF",
+      "chord": "Dm-Eb-Dm"
+    },
+    {
+      "t": 20.0,
+      "end": 24.0,
+      "name": "theme:polar",
+      "label": "POLAR",
+      "theme": 3,
+      "color": "#67DFFF",
+      "chord": "Bb-F-C"
+    },
+    {
+      "t": 24.0,
+      "end": 28.0,
+      "name": "theme:orchid",
+      "label": "ORCHID",
+      "theme": 4,
+      "color": "#F07BFF",
+      "chord": "Dm-Bb-A7"
+    },
+    {
+      "t": 28.0,
+      "end": 32.0,
+      "name": "theme:gold",
+      "label": "GOLD",
+      "theme": 5,
+      "color": "#FFD45C",
+      "chord": "Dm-Bb-C"
+    },
+    {
+      "t": 32.0,
+      "end": 40.0,
+      "name": "action",
+      "label": "ACTION",
+      "theme": null,
+      "color": "#FF5B4C",
+      "chord": "Dm-Bb-F-C-Bb-C"
+    },
+    {
+      "t": 40.0,
+      "end": 44.0,
+      "name": "finale",
+      "label": "FINALE",
+      "theme": null,
+      "color": "#D7F36B",
+      "chord": "Dm-Bb-C-Dm"
+    },
+    {
+      "t": 44.0,
+      "end": 48.0,
+      "name": "outro",
+      "label": "OUTRO",
+      "theme": null,
+      "color": "#9AB7A0",
+      "chord": "D5"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "name": "intro",
+      "label": "INTRO",
+      "type": "section",
+      "end": 2.0,
+      "note": "low drone, tape hiss, slow heartbeat, high glints, soft armed click"
+    },
+    {
+      "t": 2.0,
+      "name": "reveal",
+      "label": "REVEAL",
+      "type": "section",
+      "end": 4.0,
+      "note": "deep sub impact / brand reveal; sparse sub pulse, exploded weapon"
+    },
+    {
+      "t": 4.0,
+      "name": "assemble",
+      "label": "ASSEMBLE",
+      "type": "section",
+      "end": 8.0,
+      "note": "mechanical ticks 0.25/0.5 s, bass enters, arps build, riser into the drop"
+    },
+    {
+      "t": 8.0,
+      "name": "theme:mantis",
+      "label": "MANTIS",
+      "type": "theme-hit",
+      "end": 12.0,
+      "theme": 0,
+      "themeName": "MANTIS",
+      "chord": "Dm",
+      "note": "full beat drop #1; signature 8-note hook (D F G A G F Eb D)"
+    },
+    {
+      "t": 12.0,
+      "name": "theme:scorched",
+      "label": "SCORCHED",
+      "type": "theme-hit",
+      "end": 16.0,
+      "theme": 1,
+      "themeName": "SCORCHED",
+      "chord": "Dm-F-Bb",
+      "note": "scorched hit; heavier swung groove, hook variation with Bb/Eb; F-Bb lift"
+    },
+    {
+      "t": 16.0,
+      "name": "theme:blackout",
+      "label": "BLACKOUT",
+      "type": "theme-hit",
+      "end": 20.0,
+      "theme": 2,
+      "themeName": "BLACKOUT",
+      "chord": "Dm-Eb-Dm",
+      "note": "blackout hit; low-passed, tight four-on-floor, Phrygian Eb, dark low lead"
+    },
+    {
+      "t": 20.0,
+      "name": "theme:polar",
+      "label": "POLAR",
+      "type": "theme-hit",
+      "end": 24.0,
+      "theme": 3,
+      "themeName": "POLAR",
+      "chord": "Bb-F-C",
+      "note": "polar hit; icy glass arps, bright wide pads, crisp claps, bell sparkles"
+    },
+    {
+      "t": 24.0,
+      "name": "theme:orchid",
+      "label": "ORCHID",
+      "type": "theme-hit",
+      "end": 28.0,
+      "theme": 4,
+      "themeName": "ORCHID",
+      "chord": "Dm-Bb-A7",
+      "note": "orchid hit; chromatic glitch syncopation, 16th runs, sparkles, stutter arps"
+    },
+    {
+      "t": 28.0,
+      "name": "theme:gold",
+      "label": "GOLD",
+      "type": "theme-hit",
+      "end": 32.0,
+      "theme": 5,
+      "themeName": "GOLD",
+      "chord": "Dm-Bb-C",
+      "note": "gold hit; brass-like synth stabs, grand hook, fill + breath at 31.5-32.0"
+    },
+    {
+      "t": 31.5,
+      "name": "gold:breath",
+      "label": "BREATH",
+      "type": "break",
+      "note": "0.5 s tiny pause/inhale before the action drop (no kick, arp cut)"
+    },
+    {
+      "t": 32.0,
+      "name": "action",
+      "label": "ACTION",
+      "type": "section",
+      "end": 40.0,
+      "chord": "Dm-Bb-F-C-Bb-C",
+      "note": "double-time drive, 4 shot accents at 32/33/34/35, call-response, build to 40"
+    },
+    {
+      "t": 32.0,
+      "name": "shot:1",
+      "label": "SHOT 1",
+      "type": "shot",
+      "note": "gunshot accent: crack + sub thump + clang tail"
+    },
+    {
+      "t": 33.0,
+      "name": "shot:2",
+      "label": "SHOT 2",
+      "type": "shot",
+      "note": "gunshot accent: crack + sub thump + clang tail"
+    },
+    {
+      "t": 34.0,
+      "name": "shot:3",
+      "label": "SHOT 3",
+      "type": "shot",
+      "note": "gunshot accent: crack + sub thump + clang tail"
+    },
+    {
+      "t": 35.0,
+      "name": "shot:4",
+      "label": "SHOT 4",
+      "type": "shot",
+      "note": "gunshot accent: crack + sub thump + clang tail"
+    },
+    {
+      "t": 40.0,
+      "name": "finale",
+      "label": "FINALE",
+      "type": "section",
+      "end": 44.0,
+      "chord": "Dm-Bb-C-Dm",
+      "note": "biggest drop; hook in full splendor, full chord stack, final hit at 43.0"
+    },
+    {
+      "t": 43.0,
+      "name": "final-hit",
+      "label": "FINAL HIT",
+      "type": "hit",
+      "note": "final Dm full-stack hit; rings through 44.0 into the tail"
+    },
+    {
+      "t": 44.0,
+      "name": "outro",
+      "label": "OUTRO",
+      "type": "section",
+      "end": 48.0,
+      "chord": "D5",
+      "note": "resolve to D (open fifth + 9); shimmering pad, glass hook afterglow, final glint, armed click, ring-out"
+    },
+    {
+      "t": 47.3,
+      "name": "final-click",
+      "label": "FINAL CLICK",
+      "type": "sfx",
+      "note": "soft armed click callback; ring-out to 48.000"
+    }
+  ],
+  "beats": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0,
+    16.5,
+    17.0,
+    17.5,
+    18.0,
+    18.5,
+    19.0,
+    19.5,
+    20.0,
+    20.5,
+    21.0,
+    21.5,
+    22.0,
+    22.5,
+    23.0,
+    23.5,
+    24.0,
+    24.5,
+    25.0,
+    25.5,
+    26.0,
+    26.5,
+    27.0,
+    27.5,
+    28.0,
+    28.5,
+    29.0,
+    29.5,
+    30.0,
+    30.5,
+    31.0,
+    31.5,
+    32.0,
+    32.5,
+    33.0,
+    33.5,
+    34.0,
+    34.5,
+    35.0,
+    35.5,
+    36.0,
+    36.5,
+    37.0,
+    37.5,
+    38.0,
+    38.5,
+    39.0,
+    39.5,
+    40.0,
+    40.5,
+    41.0,
+    41.5,
+    42.0,
+    42.5,
+    43.0,
+    43.5,
+    44.0,
+    44.5,
+    45.0,
+    45.5,
+    46.0,
+    46.5,
+    47.0,
+    47.5
+  ],
+  "ambient": {
+    "file": "ambient.mp3",
+    "wav": "ambient.wav",
+    "duration": 24.0,
+    "bpm": 120,
+    "bars": 12,
+    "loop": true,
+    "lufs": -24.0,
+    "description": "D minor / D Phrygian slow pad + drone, distant lub-dub pulse, soft mechanical ticks, glass-bell hook; seamless 24.000 s loop."
+  },
+  "stingers": [
+    {
+      "file": "theme-hit.wav",
+      "duration": 1.5,
+      "use": "theme change / selection hit"
+    },
+    {
+      "file": "transition.wav",
+      "duration": 1.3,
+      "use": "whoosh into a scene; hit lands at 0.60 s"
+    },
+    {
+      "file": "finale.wav",
+      "duration": 2.0,
+      "use": "big final Dm hit"
+    },
+    {
+      "file": "ui-click.wav",
+      "duration": 0.13,
+      "use": "soft tactile UI tick (peak -4 dBFS)"
+    }
+  ],
+  "notes": "Times are seconds from the exact 48.000 s master. Theme boundaries 8/12/16/20/24/28, action 32, finale 40, final hit 43, outro 44, end 48. Shot accents (32/33/34/35) are the four loudest gunshot hits in the action block (they replace the kick on those beats); sync the tracer flashes to them. Breath/riser gap 31.5-32.0."
+}

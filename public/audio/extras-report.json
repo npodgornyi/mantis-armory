@@ -1,0 +1,52 @@
+{
+  "ambient": {
+    "duration": 24.0,
+    "wav_samples": 1152000,
+    "mp3_decoded_samples": 1152000,
+    "wav_lufs": -24.0,
+    "mp3_lufs": -24.0,
+    "wav_peak_dbfs": -11.65,
+    "seam_wav": {
+      "file": "ambient.wav",
+      "seam_jump": 0.00189208984375,
+      "median_adjacent_diff": 0.004180908203125,
+      "p999_adjacent_diff": 0.02032470703125,
+      "p9999_adjacent_diff": 0.027703863525388783,
+      "rms_last_30ms": 0.052600366226737846,
+      "rms_first_30ms": 0.07550352213686799,
+      "seam_jump_is_within_normal_range": true
+    },
+    "seam_mp3": {
+      "file": "ambient.mp3",
+      "seam_jump": 0.0028246473520994186,
+      "median_adjacent_diff": 0.004167374223470688,
+      "p999_adjacent_diff": 0.01846705712378041,
+      "p9999_adjacent_diff": 0.02404389531388699,
+      "rms_last_30ms": 0.052594141608124687,
+      "rms_first_30ms": 0.07550413278281684,
+      "seam_jump_is_within_normal_range": true
+    }
+  },
+  "stingers": {
+    "theme-hit.wav": {
+      "duration": 1.5,
+      "peak_dbfs": -1.44,
+      "lufs": -12.6
+    },
+    "transition.wav": {
+      "duration": 1.3,
+      "peak_dbfs": -1.06,
+      "lufs": -12.63
+    },
+    "finale.wav": {
+      "duration": 2.0,
+      "peak_dbfs": -1.06,
+      "lufs": -10.97
+    },
+    "ui-click.wav": {
+      "duration": 0.13,
+      "peak_dbfs": -4.0,
+      "lufs": -24.65
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "at": "2026-12-25T13:25:10.698Z",
+  "viewport": "1920x1080",
+  "checks": [
+    {
+      "name": "scene ready + shell revealed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "initial finish is MANTIS",
+      "ok": true,
+      "detail": "MANTIS"
+    },
+    {
+      "name": "61-part explode groups reported",
+      "ok": true,
+      "detail": "61"
+    },
+    {
+      "name": "four camera views exposed",
+      "ok": true,
+      "detail": "[\"Hero\",\"Receiver\",\"Muzzle\",\"Magazine\"]"
+    },
+    {
+      "name": "drag orbits the rifle",
+      "ok": true,
+      "detail": "27° -> 2° (view -1)"
+    },
+    {
+      "name": "wheel zooms the rifle",
+      "ok": true,
+      "detail": "zoom 1 -> 1.51"
+    },
+    {
+      "name": "finish 1 MANTIS active + copy + chip",
+      "ok": true,
+      "detail": "{\"theme\":\"MANTIS\",\"title\":\"MANTIS\",\"loadout\":[\"holo\",\"laser\"],\"accent\":\"#b9f07d\"}"
+    },
+    {
+      "name": "finish 1 has a signature loadout",
+      "ok": true,
+      "detail": "[\"holo\",\"laser\"]"
+    },
+    {
+      "name": "finish 2 SCORCHED active + copy + chip",
+      "ok": true,
+      "detail": "{\"theme\":\"SCORCHED\",\"title\":\"SCORCHED\",\"loadout\":[\"prism\",\"laser\"],\"accent\":\"#ffc06e\"}"
+    },
+    {
+      "name": "finish 2 has a signature loadout",
+      "ok": true,
+      "detail": "[\"prism\",\"laser\"]"
+    },
+    {
+      "name": "finish 2 wall crossfade completed",
+      "ok": true,
+      "detail": "{\"dyeK\":1,\"spillWall\":1}"
+    },
+    {
+      "name": "finish 3 BLACKOUT active + copy + chip",
+      "ok": true,
+      "detail": "{\"theme\":\"BLACKOUT\",\"title\":\"BLACKOUT\",\"loadout\":[\"holo\",\"light\",\"suppressor\"],\"accent\":\"#ff665b\"}"
+    },
+    {
+      "name": "finish 3 has a signature loadout",
+      "ok": true,
+      "detail": "[\"holo\",\"light\",\"suppressor\"]"
+    },
+    {
+      "name": "finish 3 wall crossfade completed",
+      "ok": true,
+      "detail": "{\"dyeK\":1,\"spillWall\":1}"
+    },
+    {
+      "name": "finish 4 POLAR active + copy + chip",
+      "ok": true,
+      "detail": "{\"theme\":\"POLAR\",\"title\":\"POLAR\",\"loadout\":[\"prism\",\"suppressor\"],\"accent\":\"#a8ddff\"}"
+    },
+    {
+      "name": "finish 4 has a signature loadout",
+      "ok": true,
+      "detail": "[\"prism\",\"suppressor\"]"
+    },
+    {
+      "name": "finish 4 wall crossfade completed",
+      "ok": true,
+      "detail": "{\"dyeK\":1,\"spillWall\":1}"
+    },
+    {
+      "name": "finish 5 ORCHID active + copy + chip",
+      "ok": true,
+      "detail": "{\"theme\":\"ORCHID\",\"title\":\"ORCHID\",\"loadout\":[\"holo\",\"laser\",\"light\"],\"accent\":\"#e4a6ff\"}"
+    },
+    {
+      "name": "finish 5 has a signature loadout",
+      "ok": true,
+      "detail": "[\"holo\",\"laser\",\"light\"]"
+    },
+    {
+      "name": "finish 5 wall crossfade completed",
+      "ok": true,
+      "detail": "{\"dyeK\":1,\"spillWall\":1}"
+    },
+    {
+      "name": "finish 6 GOLD active + copy + chip",
+      "ok": true,
+      "detail": "{\"theme\":\"GOLD\",\"title\":\"GOLD\",\"loadout\":[\"holo\",\"light\",\"drum\"],\"accent\":\"#ffe06a\"}"
+    },
+    {
+      "name": "finish 6 has a signature loadout",
+      "ok": true,
+      "detail": "[\"holo\",\"light\",\"drum\"]"
+    },
+    {
+      "name": "finish 6 wall crossfade completed",
+      "ok": true,
+      "detail": "{\"dyeK\":1,\"spillWall\":1}"
+    },
+    {
+      "name": "back to MANTIS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard ] cycles to the next finish",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard [ cycles back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "explode: apart true + button becomes ASSEMBLE",
+      "ok": true,
+      "detail": "{\"apart\":true,\"label\":\"ASSEMBLE\",\"pressed\":\"true\"}"
+    },
+    {
+      "name": "keyboard E reassembles",
+      "ok": true,
+      "detail": "{\"apart\":false,\"label\":\"EXPLODE\"}"
+    },
+    {
+      "name": "loadout chip toggles the laser off",
+      "ok": true,
+      "detail": "[\"holo\",\"laser\"] -> [\"holo\"]"
+    },
+    {
+      "name": "loadout chip toggles the laser back on",
+      "ok": true,
+      "detail": "[\"holo\",\"laser\"]"
+    },
+    {
+      "name": "suppressor chip fits the can",
+      "ok": true,
+      "detail": "[\"holo\",\"laser\",\"suppressor\"]"
+    },
+    {
+      "name": "suppressor chip removes the can",
+      "ok": true,
+      "detail": "[\"holo\",\"laser\"]"
+    },
+    {
+      "name": "view 3 (Muzzle) chosen from the view strip",
+      "ok": true,
+      "detail": "{\"view\":2,\"pressed\":\"true\",\"name\":\"MUZZLE\"}"
+    },
+    {
+      "name": "a shot produces casings + smoke",
+      "ok": true,
+      "detail": "{\"shells\":1,\"puffs\":16,\"heat\":0}"
+    },
+    {
+      "name": "R starts a magazine change",
+      "ok": true,
+      "detail": "swap=0.14"
+    },
+    {
+      "name": "sound button turns sound off",
+      "ok": true,
+      "detail": "true -> false"
+    },
+    {
+      "name": "sound button turns sound back on",
+      "ok": true,
+      "detail": "{\"on\":true,\"pressed\":\"true\"}"
+    },
+    {
+      "name": "field manual opens, focused, with content",
+      "ok": true,
+      "detail": "{\"open\":true,\"focusInside\":true,\"title\":\"The instrument.\",\"h\":880}"
+    },
+    {
+      "name": "Escape closes the manual",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manual finish row switches to POLAR and closes",
+      "ok": true,
+      "detail": "{\"name\":\"POLAR\",\"manualHidden\":true}"
+    },
+    {
+      "name": "field film starts full-screen, chrome inert, clock running",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"on\":true,\"chromeInert\":true,\"clock\":\"00:02\",\"ch\":\"DISASSEMBLY\"}"
+    },
+    {
+      "name": "Escape exits film and restores the armory",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"inert\":false,\"ready\":true,\"theme\":\"MANTIS\"}"
+    },
+    {
+      "name": "all visible buttons have accessible names",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "finish rail is an aria radiogroup, h1 present, live regions",
+      "ok": true,
+      "detail": "{\"visibleButtons\":22,\"unnamed\":[],\"radio\":true,\"live\":4,\"h1\":1,\"lang\":\"en\"}"
+    },
+    {
+      "name": "390×844: no horizontal overflow, film button on-screen, finish dock at bottom",
+      "ok": true,
+      "detail": "{\"sw\":390,\"iw\":390,\"sh\":844,\"ih\":844,\"hero\":{\"x\":13,\"y\":99.796875,\"width\":361,\"height\":41.59375,\"top\":99.796875,\"right\":374,\"bottom\":141.390625,\"left\":13},\"finishDock\":{\"x\":0,\"y\":730.8125,\"width\":390,\"height\":113.1875,\"top\":730.8125,\"right\":390,\"bottom\":844,\"left\":0},\"btn\":{\"x\":287,\"y\":14,\"width\":87,\"height\":40,\"top\":14,\"right\":374,\"bottom\":54,\"left\":287},\"overflowX\":false}"
+    },
+    {
+      "name": "390×844: manual opens and fits the screen",
+      "ok": true,
+      "detail": "{\"open\":true,\"w\":390,\"h\":784.90625,\"vw\":390,\"vh\":844}"
+    },
+    {
+      "name": "390×844: manual closes with Escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "measured frame cost < 6 ms",
+      "ok": true,
+      "detail": "2.12 ms/frame"
+    },
+    {
+      "name": "no console/page errors during the whole session",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "screenshots/01-hero-mantis-1920.png",
+    "screenshots/02-scorched-1920.png",
+    "screenshots/03-blackout-1920.png",
+    "screenshots/04-polar-1920.png",
+    "screenshots/05-orchid-1920.png",
+    "screenshots/06-gold-1920.png",
+    "screenshots/07-exploded-1920.png",
+    "screenshots/08-fire-1920.png",
+    "screenshots/09-manual-1920.png",
+    "screenshots/10-film-opening-1920.png",
+    "screenshots/11-hero-1440.png",
+    "screenshots/12-hero-1280.png",
+    "screenshots/13-mobile-390.png",
+    "screenshots/13b-mobile-manual.png"
+  ],
+  "stats": {
+    "initial": {
+      "ready": true,
+      "theme": 0,
+      "themeName": "MANTIS",
+      "loadout": [
+        "holo",
+        "laser"
+      ],
+      "apart": false,
+      "view": -1,
+      "views": [
+        "Hero",
+        "Receiver",
+        "Muzzle",
+        "Magazine"
+      ],
+      "parts": 61,
+      "az": 23,
+      "zoom": 1,
+      "sound": false
+    },
+    "scorchedLoadout": [
+      "prism",
+      "laser"
+    ],
+    "blackoutLoadout": [
+      "holo",
+      "light",
+      "suppressor"
+    ],
+    "goldLoadout": [
+      "holo",
+      "light",
+      "drum"
+    ],
+    "msPerFrame": 2.12
+  },
+  "failed": 0
+}

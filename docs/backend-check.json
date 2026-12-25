@@ -1,0 +1,15 @@
+{
+  "normal": {
+    "webgpu": true,
+    "webgl2": false,
+    "dataEngine": "three.js r188 webgpu",
+    "errors": 0
+  },
+  "webgl": {
+    "webgpu": false,
+    "webgl2": true,
+    "dataEngine": "three.js r188 webgpu",
+    "errors": 0,
+    "note": "data-engine is a fixed label on WebGPURenderer; getContext() probe confirms the WebGL2 backend when ?webgl is set."
+  }
+}

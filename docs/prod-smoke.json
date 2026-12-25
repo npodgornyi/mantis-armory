@@ -1,0 +1,77 @@
+{
+  "url": "http://localhost:4190/",
+  "errors": [],
+  "checks": {
+    "production: window.mantis ready (deterministic hooks also bundled)": {
+      "ok": true,
+      "detail": "{\"flat\":\"object\",\"m\":\"object\"}"
+    },
+    "production: MANTIS default / 61 parts": {
+      "ok": true,
+      "detail": ""
+    },
+    "production: SCORCHED switch + loadout": {
+      "ok": true,
+      "detail": "[\"prism\",\"laser\"]"
+    },
+    "production: manual opens": {
+      "ok": true,
+      "detail": ""
+    },
+    "production: film starts": {
+      "ok": true,
+      "detail": ""
+    },
+    "production: film exits, armory restored": {
+      "ok": true,
+      "detail": ""
+    },
+    "production: no console/page errors": {
+      "ok": true,
+      "detail": ""
+    }
+  },
+  "initial": {
+    "ready": true,
+    "theme": 0,
+    "themeName": "MANTIS",
+    "loadout": [
+      "holo",
+      "laser"
+    ],
+    "apart": false,
+    "view": -1,
+    "views": [
+      "Hero",
+      "Receiver",
+      "Muzzle",
+      "Magazine"
+    ],
+    "parts": 61,
+    "az": 24,
+    "zoom": 1,
+    "sound": false
+  },
+  "scorched": {
+    "ready": true,
+    "theme": 1,
+    "themeName": "SCORCHED",
+    "loadout": [
+      "prism",
+      "laser"
+    ],
+    "apart": false,
+    "view": -1,
+    "views": [
+      "Hero",
+      "Receiver",
+      "Muzzle",
+      "Magazine"
+    ],
+    "parts": 61,
+    "az": 18,
+    "zoom": 1,
+    "sound": true
+  },
+  "fps": 60.5
+}

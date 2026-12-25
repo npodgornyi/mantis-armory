@@ -1,0 +1,62 @@
+{
+  "webgl": {
+    "engine": "three.js r188 webgpu",
+    "state": {
+      "ready": true,
+      "theme": 0,
+      "themeName": "MANTIS",
+      "loadout": [
+        "holo",
+        "laser"
+      ],
+      "apart": false,
+      "view": -1,
+      "views": [
+        "Hero",
+        "Receiver",
+        "Muzzle",
+        "Magazine"
+      ],
+      "parts": 61,
+      "az": 26,
+      "zoom": 1,
+      "sound": false
+    },
+    "ms": 28159,
+    "loadMs": 28172,
+    "errors": []
+  },
+  "reduced": {
+    "matches": true,
+    "calm": true,
+    "state": {
+      "ready": true,
+      "theme": 0,
+      "themeName": "MANTIS",
+      "loadout": [
+        "holo",
+        "laser"
+      ],
+      "apart": false,
+      "view": -1,
+      "views": [
+        "Hero",
+        "Receiver",
+        "Muzzle",
+        "Magazine"
+      ],
+      "parts": 61,
+      "az": 0,
+      "zoom": 1,
+      "sound": false
+    },
+    "film": {
+      "hidden": false,
+      "clock": "00:02",
+      "cls": "film is-on"
+    },
+    "errors": []
+  },
+  "errors": [],
+  "ok": true
+}

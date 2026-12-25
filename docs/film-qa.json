@@ -1,0 +1,674 @@
+{
+  "beats": [
+    {
+      "t": 0.55,
+      "name": "prelude",
+      "ct": 0.59,
+      "state": {
+        "ready": true,
+        "theme": 0,
+        "themeName": "MANTIS",
+        "loadout": [
+          "holo",
+          "laser"
+        ],
+        "apart": true,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on is-prelude",
+      "chapter": "PROLOGUE",
+      "kicker": "",
+      "title": "",
+      "clock": "00:00",
+      "ended": false
+    },
+    {
+      "t": 2.75,
+      "name": "exploded",
+      "ct": 2.8,
+      "state": {
+        "ready": true,
+        "theme": 0,
+        "themeName": "MANTIS",
+        "loadout": [
+          "holo",
+          "laser"
+        ],
+        "apart": true,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "DISASSEMBLY",
+      "kicker": "00 — DISASSEMBLY",
+      "title": "EVERY PARTHAS A PURPOSE.",
+      "clock": "00:02",
+      "ended": false
+    },
+    {
+      "t": 4.7,
+      "name": "assemble-1",
+      "ct": 4.71,
+      "state": {
+        "ready": true,
+        "theme": 0,
+        "themeName": "MANTIS",
+        "loadout": [
+          "holo",
+          "laser"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "ASSEMBLY",
+      "kicker": "01 — ASSEMBLY",
+      "title": "61 PARTS.",
+      "clock": "00:04",
+      "ended": false
+    },
+    {
+      "t": 6.2,
+      "name": "assemble-2",
+      "ct": 6.24,
+      "state": {
+        "ready": true,
+        "theme": 0,
+        "themeName": "MANTIS",
+        "loadout": [
+          "holo",
+          "laser"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "ASSEMBLY",
+      "kicker": "01 — ASSEMBLY",
+      "title": "ONE INSTINCT.",
+      "clock": "00:06",
+      "ended": false
+    },
+    {
+      "t": 8.7,
+      "name": "mantis",
+      "ct": 8.73,
+      "state": {
+        "ready": true,
+        "theme": 0,
+        "themeName": "MANTIS",
+        "loadout": [
+          "holo",
+          "laser"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FINISH 01 / 06",
+      "kicker": "FINISH 01 / 06 — VERDANT STANDARD",
+      "title": "MANTIS",
+      "clock": "00:08",
+      "ended": false
+    },
+    {
+      "t": 12.7,
+      "name": "scorched",
+      "ct": 12.71,
+      "state": {
+        "ready": true,
+        "theme": 1,
+        "themeName": "SCORCHED",
+        "loadout": [
+          "prism",
+          "laser"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FINISH 02 / 06",
+      "kicker": "FINISH 02 / 06 — DESERT ISSUE",
+      "title": "SCORCHED",
+      "clock": "00:12",
+      "ended": false
+    },
+    {
+      "t": 16.7,
+      "name": "blackout",
+      "ct": 16.75,
+      "state": {
+        "ready": true,
+        "theme": 2,
+        "themeName": "BLACKOUT",
+        "loadout": [
+          "holo",
+          "light",
+          "suppressor"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FINISH 03 / 06",
+      "kicker": "FINISH 03 / 06 — NIGHT OPERATIONS",
+      "title": "BLACKOUT",
+      "clock": "00:16",
+      "ended": false
+    },
+    {
+      "t": 20.7,
+      "name": "polar",
+      "ct": 20.74,
+      "state": {
+        "ready": true,
+        "theme": 3,
+        "themeName": "POLAR",
+        "loadout": [
+          "prism",
+          "suppressor"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FINISH 04 / 06",
+      "kicker": "FINISH 04 / 06 — ARCTIC ISSUE",
+      "title": "POLAR",
+      "clock": "00:20",
+      "ended": false
+    },
+    {
+      "t": 24.7,
+      "name": "orchid",
+      "ct": 24.72,
+      "state": {
+        "ready": true,
+        "theme": 4,
+        "themeName": "ORCHID",
+        "loadout": [
+          "holo",
+          "laser",
+          "light"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FINISH 05 / 06",
+      "kicker": "FINISH 05 / 06 — CHROMATIC SERIES",
+      "title": "ORCHID",
+      "clock": "00:24",
+      "ended": false
+    },
+    {
+      "t": 28.7,
+      "name": "gold",
+      "ct": 28.72,
+      "state": {
+        "ready": true,
+        "theme": 5,
+        "themeName": "GOLD",
+        "loadout": [
+          "holo",
+          "light",
+          "drum"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FINISH 06 / 06",
+      "kicker": "FINISH 06 / 06 — COMMANDER'S EDITION",
+      "title": "GOLD",
+      "clock": "00:28",
+      "ended": false
+    },
+    {
+      "t": 31.9,
+      "name": "action-0",
+      "ct": 31.92,
+      "state": {
+        "ready": true,
+        "theme": 5,
+        "themeName": "GOLD",
+        "loadout": [
+          "holo",
+          "light",
+          "drum"
+        ],
+        "apart": false,
+        "view": 2,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 33,
+        "zoom": 1.04,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FINISH 06 / 06",
+      "kicker": "FINISH 06 / 06 — COMMANDER'S EDITION",
+      "title": "GOLD",
+      "clock": "00:31",
+      "ended": false
+    },
+    {
+      "t": 32.55,
+      "name": "action-1",
+      "ct": 32.57,
+      "state": {
+        "ready": true,
+        "theme": 5,
+        "themeName": "GOLD",
+        "loadout": [
+          "holo",
+          "light",
+          "drum"
+        ],
+        "apart": false,
+        "view": 2,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 47,
+        "zoom": 1.55,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FIELD TEST",
+      "kicker": "FIELD TEST — LIVE ROUNDS",
+      "title": "NO GLINT.",
+      "clock": "00:32",
+      "ended": false
+    },
+    {
+      "t": 34.5,
+      "name": "action-2",
+      "ct": 34.55,
+      "state": {
+        "ready": true,
+        "theme": 5,
+        "themeName": "GOLD",
+        "loadout": [
+          "holo",
+          "light",
+          "drum"
+        ],
+        "apart": false,
+        "view": 1,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 20,
+        "zoom": 1.82,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FIELD TEST",
+      "kicker": "FIELD TEST — LIVE ROUNDS",
+      "title": "NO TRAIL.",
+      "clock": "00:34",
+      "ended": false
+    },
+    {
+      "t": 36.5,
+      "name": "action-3",
+      "ct": 36.55,
+      "state": {
+        "ready": true,
+        "theme": 5,
+        "themeName": "GOLD",
+        "loadout": [
+          "holo",
+          "light",
+          "drum"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FIELD TEST",
+      "kicker": "FIELD TEST — LIVE ROUNDS",
+      "title": "NO SECOND CHANCE.",
+      "clock": "00:36",
+      "ended": false
+    },
+    {
+      "t": 38.5,
+      "name": "action-4",
+      "ct": 38.51,
+      "state": {
+        "ready": true,
+        "theme": 5,
+        "themeName": "GOLD",
+        "loadout": [
+          "holo",
+          "light",
+          "drum"
+        ],
+        "apart": false,
+        "view": 3,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 225,
+        "zoom": 1.45,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FIELD TEST",
+      "kicker": "M-07 — FIELD PROVEN",
+      "title": "600 METRES.",
+      "clock": "00:38",
+      "ended": false
+    },
+    {
+      "t": 40.8,
+      "name": "finale-a",
+      "ct": 40.82,
+      "state": {
+        "ready": true,
+        "theme": 1,
+        "themeName": "SCORCHED",
+        "loadout": [
+          "prism",
+          "laser"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "THE FINALE",
+      "kicker": "THE FINALE",
+      "title": "ALL COLOURS.",
+      "clock": "00:40",
+      "ended": false
+    },
+    {
+      "t": 41.9,
+      "name": "finale-b",
+      "ct": 41.91,
+      "state": {
+        "ready": true,
+        "theme": 4,
+        "themeName": "ORCHID",
+        "loadout": [
+          "holo",
+          "laser",
+          "light"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "THE FINALE",
+      "kicker": "THE FINALE",
+      "title": "ALL COLOURS.",
+      "clock": "00:41",
+      "ended": false
+    },
+    {
+      "t": 43.4,
+      "name": "find-finish",
+      "ct": 43.42,
+      "state": {
+        "ready": true,
+        "theme": 0,
+        "themeName": "MANTIS",
+        "loadout": [
+          "holo",
+          "laser"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on",
+      "chapter": "FIND YOUR FINISH",
+      "kicker": "SIX FINISHES · ONE INSTRUMENT",
+      "title": "FIND YOURFINISH.",
+      "clock": "00:43",
+      "ended": false
+    },
+    {
+      "t": 45.2,
+      "name": "endcard",
+      "ct": 45.21,
+      "state": {
+        "ready": true,
+        "theme": 0,
+        "themeName": "MANTIS",
+        "loadout": [
+          "holo",
+          "laser"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on is-ended",
+      "chapter": "END",
+      "kicker": "SIX FINISHES · ONE INSTRUMENT",
+      "title": "FIND YOURFINISH.",
+      "clock": "00:45",
+      "ended": true
+    },
+    {
+      "t": 47.8,
+      "name": "tail",
+      "ct": 47.84,
+      "state": {
+        "ready": true,
+        "theme": 0,
+        "themeName": "MANTIS",
+        "loadout": [
+          "holo",
+          "laser"
+        ],
+        "apart": false,
+        "view": 0,
+        "views": [
+          "Hero",
+          "Receiver",
+          "Muzzle",
+          "Magazine"
+        ],
+        "parts": 61,
+        "az": 27,
+        "zoom": 1,
+        "sound": true
+      },
+      "film": true,
+      "cls": "film is-on is-ended",
+      "chapter": "END",
+      "kicker": "SIX FINISHES · ONE INSTRUMENT",
+      "title": "FIND YOURFINISH.",
+      "clock": "00:47",
+      "ended": true
+    }
+  ],
+  "errors": []
+}

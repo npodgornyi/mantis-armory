@@ -1,0 +1,45 @@
+{
+  "audioStart": 1798204022.758558,
+  "clickEpoch": 1798204022.434,
+  "frames": 2766,
+  "captureSpan": 48.998,
+  "captureFps": 56.45,
+  "mapped": 2880,
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "scoreStart": {
+    "epoch": 1798204024.005,
+    "ct": 1.246442,
+    "paused": false,
+    "dur": 48
+  },
+  "recordedAt": "2026-12-25T13:07:53.253Z",
+  "output": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "60/1",
+        "avg_frame_rate": "60/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "48.000000",
+      "size": "73770644",
+      "bit_rate": "12295107"
+    },
+    "sha256": "3b1cdd5d88dc40a5bd91474590b44f2222cfd2be02aaa80da2c192c1f3a93d1e",
+    "bytes": 73770644
+  }
+}

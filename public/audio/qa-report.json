@@ -1,0 +1,780 @@
+{
+  "title": "MANTIS FIELD ARMORY \u2014 score QA report",
+  "tools": {
+    "ffmpeg": "ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "python": "3.9.6",
+    "numpy": "2.0.2"
+  },
+  "files": {
+    "score.wav": {
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "48.000000",
+          "size": "9216044",
+          "bit_rate": "1536007"
+        },
+        "wav_frames": 2304000,
+        "wav_rate": 48000,
+        "wav_width": 2,
+        "wav_channels": 2
+      },
+      "bytes": 9216044,
+      "sha256": "745fe112f8e6f1584083b761b02a89638c75d5f3fc0f633a875b032b8693f7f3"
+    },
+    "score.mp3": {
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 0
+          }
+        ],
+        "format": {
+          "format_name": "mp3",
+          "duration": "48.000000",
+          "size": "1921920",
+          "bit_rate": "320320"
+        }
+      },
+      "bytes": 1921920,
+      "sha256": "7ffa0e343aa7b97e17b6888226219505795ff27c3ee3c4169fc731270b2c7a68"
+    },
+    "ambient.wav": {
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "24.000000",
+          "size": "4608044",
+          "bit_rate": "1536014"
+        },
+        "wav_frames": 1152000,
+        "wav_rate": 48000,
+        "wav_width": 2,
+        "wav_channels": 2
+      },
+      "bytes": 4608044,
+      "sha256": "898d43caab9ed6c4dad0dad4c07730fd797766f555b0f04cb31e51bd69530563"
+    },
+    "ambient.mp3": {
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 0
+          }
+        ],
+        "format": {
+          "format_name": "mp3",
+          "duration": "24.000000",
+          "size": "961920",
+          "bit_rate": "320640"
+        }
+      },
+      "bytes": 961920,
+      "sha256": "885c04a2f696c5de629d167a70aee12df4f4631fe3322ba8f1bad5beff016715"
+    },
+    "theme-hit.wav": {
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "1.500000",
+          "size": "288044",
+          "bit_rate": "1536234"
+        },
+        "wav_frames": 72000,
+        "wav_rate": 48000,
+        "wav_width": 2,
+        "wav_channels": 2
+      },
+      "bytes": 288044,
+      "sha256": "99f01a4a1fcdbce738894a50038a5e1018f339269d82fd1b4ac3af60b0f00744"
+    },
+    "transition.wav": {
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "1.300000",
+          "size": "249644",
+          "bit_rate": "1536270"
+        },
+        "wav_frames": 62400,
+        "wav_rate": 48000,
+        "wav_width": 2,
+        "wav_channels": 2
+      },
+      "bytes": 249644,
+      "sha256": "ae80a41851c9b3c43e988209df5f19ef8a3e70eff6d68eacc3c560cb19e98fb1"
+    },
+    "finale.wav": {
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "2.000000",
+          "size": "384044",
+          "bit_rate": "1536176"
+        },
+        "wav_frames": 96000,
+        "wav_rate": 48000,
+        "wav_width": 2,
+        "wav_channels": 2
+      },
+      "bytes": 384044,
+      "sha256": "8d98d51a8fc3371e48b399ea4c6cf557055ecbce0a3238742f0d8f49636290b0"
+    },
+    "ui-click.wav": {
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "0.130000",
+          "size": "25004",
+          "bit_rate": "1538707"
+        },
+        "wav_frames": 6240,
+        "wav_rate": 48000,
+        "wav_width": 2,
+        "wav_channels": 2
+      },
+      "bytes": 25004,
+      "sha256": "e357271d5c4d1e350099525b677394715dac7c71a81282bfb05b4b1b5c1b83e3"
+    }
+  },
+  "score": {
+    "wave_header": {
+      "channels": 2,
+      "rate": 48000,
+      "width": 2,
+      "frames": 2304000,
+      "comptype": "NONE"
+    },
+    "integrated_lufs_bs1770_local": -14.0,
+    "sample_peak_dbfs": -1.29,
+    "sample_peak_linear": 0.86197,
+    "true_peak_dbtp_local_4x": -1.205,
+    "dc_offset_max": 4.29e-06,
+    "clipped_samples_abs_ge_0.999": 0,
+    "first_sample_abs": 0.000977,
+    "last_sample_abs": 0.0,
+    "rms_last_20ms_dbfs": -77.03,
+    "ffmpeg_ebur128_wav": {
+      "integrated_lufs": -14.0,
+      "lra_lu": 7.1,
+      "true_peak_dbfs": -1.2,
+      "gate_threshold_lufs": -24.1
+    },
+    "ffmpeg_ebur128_mp3": {
+      "integrated_lufs": -14.0,
+      "lra_lu": 7.0,
+      "true_peak_dbfs": -1.1,
+      "gate_threshold_lufs": -24.1
+    },
+    "ffmpeg_astats_wav": {
+      "Peak level dB": "-1.289902",
+      "RMS level dB": "-16.323895",
+      "DC offset": "-0.000004",
+      "Number of samples": "2304000",
+      "Peak count": "1.000000",
+      "Flat factor": "0.000000"
+    },
+    "mp3_decoded_samples": 2304000,
+    "mp3_decoded_duration_s": 48.0,
+    "mp3_vs_wav_rms_diff_db": -24.38,
+    "mp3_lufs_local": -14.02
+  },
+  "sections": [
+    {
+      "label": "INTRO",
+      "t": 0.0,
+      "end": 2.0,
+      "lufs": -23.94,
+      "rms_dbfs": -26.76,
+      "peak_dbfs": -11.98,
+      "crest_db": 14.8,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        20.6,
+        55.0,
+        20.5,
+        3.6,
+        0.4
+      ]
+    },
+    {
+      "label": "REVEAL",
+      "t": 2.0,
+      "end": 4.0,
+      "lufs": -18.78,
+      "rms_dbfs": -19.29,
+      "peak_dbfs": -6.46,
+      "crest_db": 12.8,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        74.6,
+        14.9,
+        6.9,
+        2.1,
+        1.5
+      ]
+    },
+    {
+      "label": "ASSEMBLE",
+      "t": 4.0,
+      "end": 8.0,
+      "lufs": -18.23,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.4,
+      "crest_db": 14.2,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        55.3,
+        29.9,
+        13.4,
+        1.2,
+        0.3
+      ]
+    },
+    {
+      "label": "MANTIS",
+      "t": 8.0,
+      "end": 12.0,
+      "lufs": -13.58,
+      "rms_dbfs": -15.96,
+      "peak_dbfs": -2.16,
+      "crest_db": 13.8,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        41.2,
+        24.0,
+        29.9,
+        3.4,
+        1.6
+      ]
+    },
+    {
+      "label": "SCORCHED",
+      "t": 12.0,
+      "end": 16.0,
+      "lufs": -13.48,
+      "rms_dbfs": -15.4,
+      "peak_dbfs": -3.23,
+      "crest_db": 12.2,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        49.6,
+        22.6,
+        25.2,
+        2.2,
+        0.4
+      ]
+    },
+    {
+      "label": "BLACKOUT",
+      "t": 16.0,
+      "end": 20.0,
+      "lufs": -14.52,
+      "rms_dbfs": -15.76,
+      "peak_dbfs": -3.34,
+      "crest_db": 12.4,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        54.4,
+        37.0,
+        7.5,
+        0.8,
+        0.3
+      ]
+    },
+    {
+      "label": "POLAR",
+      "t": 20.0,
+      "end": 24.0,
+      "lufs": -13.43,
+      "rms_dbfs": -15.94,
+      "peak_dbfs": -3.41,
+      "crest_db": 12.5,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        26.4,
+        19.4,
+        49.5,
+        2.5,
+        2.2
+      ]
+    },
+    {
+      "label": "ORCHID",
+      "t": 24.0,
+      "end": 28.0,
+      "lufs": -14.02,
+      "rms_dbfs": -16.31,
+      "peak_dbfs": -3.42,
+      "crest_db": 12.9,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        50.0,
+        22.8,
+        21.4,
+        4.0,
+        1.8
+      ]
+    },
+    {
+      "label": "GOLD",
+      "t": 28.0,
+      "end": 32.0,
+      "lufs": -12.82,
+      "rms_dbfs": -15.34,
+      "peak_dbfs": -2.46,
+      "crest_db": 12.9,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        43.5,
+        23.4,
+        27.0,
+        4.3,
+        1.8
+      ]
+    },
+    {
+      "label": "ACTION",
+      "t": 32.0,
+      "end": 40.0,
+      "lufs": -13.84,
+      "rms_dbfs": -15.59,
+      "peak_dbfs": -2.43,
+      "crest_db": 13.2,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        57.9,
+        23.9,
+        14.4,
+        3.2,
+        0.7
+      ]
+    },
+    {
+      "label": "FINALE",
+      "t": 40.0,
+      "end": 44.0,
+      "lufs": -11.46,
+      "rms_dbfs": -13.95,
+      "peak_dbfs": -1.29,
+      "crest_db": 12.7,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        52.7,
+        16.3,
+        21.7,
+        5.4,
+        3.9
+      ]
+    },
+    {
+      "label": "OUTRO",
+      "t": 44.0,
+      "end": 48.0,
+      "lufs": -18.56,
+      "rms_dbfs": -21.31,
+      "peak_dbfs": -4.04,
+      "crest_db": 17.3,
+      "band_share_pct_lt120_120_500_500_2k_2k_8k_gt8k": [
+        30.0,
+        22.9,
+        38.4,
+        5.6,
+        3.2
+      ]
+    }
+  ],
+  "boundary_contrast": [
+    {
+      "t": 2.0,
+      "rms_120ms_before_db": -22.51,
+      "rms_80ms_after_db": -13.88,
+      "jump_db": 8.63,
+      "peak_80ms_after_dbfs": -6.46
+    },
+    {
+      "t": 4.0,
+      "rms_120ms_before_db": -24.37,
+      "rms_80ms_after_db": -19.57,
+      "jump_db": 4.8,
+      "peak_80ms_after_dbfs": -8.94
+    },
+    {
+      "t": 8.0,
+      "rms_120ms_before_db": -16.73,
+      "rms_80ms_after_db": -13.02,
+      "jump_db": 3.71,
+      "peak_80ms_after_dbfs": -2.16
+    },
+    {
+      "t": 12.0,
+      "rms_120ms_before_db": -17.98,
+      "rms_80ms_after_db": -12.53,
+      "jump_db": 5.44,
+      "peak_80ms_after_dbfs": -3.76
+    },
+    {
+      "t": 16.0,
+      "rms_120ms_before_db": -15.6,
+      "rms_80ms_after_db": -12.88,
+      "jump_db": 2.71,
+      "peak_80ms_after_dbfs": -3.34
+    },
+    {
+      "t": 20.0,
+      "rms_120ms_before_db": -16.74,
+      "rms_80ms_after_db": -13.07,
+      "jump_db": 3.67,
+      "peak_80ms_after_dbfs": -3.41
+    },
+    {
+      "t": 24.0,
+      "rms_120ms_before_db": -15.73,
+      "rms_80ms_after_db": -13.35,
+      "jump_db": 2.38,
+      "peak_80ms_after_dbfs": -3.42
+    },
+    {
+      "t": 28.0,
+      "rms_120ms_before_db": -16.18,
+      "rms_80ms_after_db": -13.0,
+      "jump_db": 3.18,
+      "peak_80ms_after_dbfs": -2.76
+    },
+    {
+      "t": 32.0,
+      "rms_120ms_before_db": -22.02,
+      "rms_80ms_after_db": -11.8,
+      "jump_db": 10.22,
+      "peak_80ms_after_dbfs": -2.43
+    },
+    {
+      "t": 40.0,
+      "rms_120ms_before_db": -15.57,
+      "rms_80ms_after_db": -11.57,
+      "jump_db": 4.0,
+      "peak_80ms_after_dbfs": -1.43
+    },
+    {
+      "t": 43.0,
+      "rms_120ms_before_db": -14.1,
+      "rms_80ms_after_db": -11.81,
+      "jump_db": 2.29,
+      "peak_80ms_after_dbfs": -2.51
+    },
+    {
+      "t": 44.0,
+      "rms_120ms_before_db": -14.67,
+      "rms_80ms_after_db": -15.09,
+      "jump_db": -0.42,
+      "peak_80ms_after_dbfs": -4.04
+    }
+  ],
+  "shot_accents": [
+    {
+      "t": 32.0,
+      "rms_120ms_before_db": -22.02,
+      "rms_60ms_after_db": -11.18,
+      "jump_db": 10.84,
+      "peak_60ms_after_dbfs": -2.43
+    },
+    {
+      "t": 33.0,
+      "rms_120ms_before_db": -16.39,
+      "rms_60ms_after_db": -12.22,
+      "jump_db": 4.17,
+      "peak_60ms_after_dbfs": -3.36
+    },
+    {
+      "t": 34.0,
+      "rms_120ms_before_db": -18.33,
+      "rms_60ms_after_db": -12.75,
+      "jump_db": 5.58,
+      "peak_60ms_after_dbfs": -4.7
+    },
+    {
+      "t": 35.0,
+      "rms_120ms_before_db": -14.68,
+      "rms_60ms_after_db": -12.56,
+      "jump_db": 2.12,
+      "peak_60ms_after_dbfs": -4.5
+    }
+  ],
+  "breath_31.5_32.0": {
+    "rms_30.5_31.0": -15.41,
+    "rms_31.0_31.5": -15.03,
+    "rms_31.5_32.0": -22.46,
+    "rms_32.0_32.5": -14.61,
+    "peak_31.5_32.0_dbfs": -8.69
+  },
+  "stereo": [
+    {
+      "label": "INTRO",
+      "side_mid_db": -5.77,
+      "lf_correlation": 0.729,
+      "lr_balance_db": 0.78
+    },
+    {
+      "label": "REVEAL",
+      "side_mid_db": -8.09,
+      "lf_correlation": 0.868,
+      "lr_balance_db": 0.4
+    },
+    {
+      "label": "ASSEMBLE",
+      "side_mid_db": -8.44,
+      "lf_correlation": 0.985,
+      "lr_balance_db": 0.23
+    },
+    {
+      "label": "MANTIS",
+      "side_mid_db": -4.64,
+      "lf_correlation": 0.985,
+      "lr_balance_db": 0.15
+    },
+    {
+      "label": "SCORCHED",
+      "side_mid_db": -5.38,
+      "lf_correlation": 0.977,
+      "lr_balance_db": -0.02
+    },
+    {
+      "label": "BLACKOUT",
+      "side_mid_db": -5.26,
+      "lf_correlation": 0.924,
+      "lr_balance_db": -0.53
+    },
+    {
+      "label": "POLAR",
+      "side_mid_db": -8.04,
+      "lf_correlation": 0.993,
+      "lr_balance_db": 0.41
+    },
+    {
+      "label": "ORCHID",
+      "side_mid_db": -4.55,
+      "lf_correlation": 0.994,
+      "lr_balance_db": 0.13
+    },
+    {
+      "label": "GOLD",
+      "side_mid_db": -4.2,
+      "lf_correlation": 0.892,
+      "lr_balance_db": 0.13
+    },
+    {
+      "label": "ACTION",
+      "side_mid_db": -6.84,
+      "lf_correlation": 0.993,
+      "lr_balance_db": 0.08
+    },
+    {
+      "label": "FINALE",
+      "side_mid_db": -4.75,
+      "lf_correlation": 0.927,
+      "lr_balance_db": 0.07
+    },
+    {
+      "label": "OUTRO",
+      "side_mid_db": -3.38,
+      "lf_correlation": 0.708,
+      "lr_balance_db": 0.33
+    }
+  ],
+  "shortterm_lufs": {
+    "min": -20.78,
+    "max": -11.61,
+    "median": -13.64
+  },
+  "shortterm_lufs_at_window_start": {
+    "1.5": -18.9,
+    "3.0": -20.7,
+    "5.0": -17.4,
+    "7.0": -13.7,
+    "9.0": -14.0,
+    "13.0": -13.6,
+    "17.0": -14.6,
+    "21.0": -13.7,
+    "25.0": -14.2,
+    "29.0": -13.3,
+    "33.0": -14.5,
+    "37.0": -13.4,
+    "41.0": -11.7,
+    "43.0": -13.6,
+    "45.0": -20.8
+  },
+  "ambient": {
+    "duration": 24.0,
+    "wav_samples": 1152000,
+    "mp3_decoded_samples": 1152000,
+    "wav_lufs": -24.0,
+    "mp3_lufs": -24.0,
+    "wav_peak_dbfs": -11.65,
+    "seam_wav": {
+      "file": "ambient.wav",
+      "seam_jump": 0.00189208984375,
+      "median_adjacent_diff": 0.004180908203125,
+      "p999_adjacent_diff": 0.02032470703125,
+      "p9999_adjacent_diff": 0.027703863525388783,
+      "rms_last_30ms": 0.052600366226737846,
+      "rms_first_30ms": 0.07550352213686799,
+      "seam_jump_is_within_normal_range": true
+    },
+    "seam_mp3": {
+      "file": "ambient.mp3",
+      "seam_jump": 0.0028246473520994186,
+      "median_adjacent_diff": 0.004167374223470688,
+      "p999_adjacent_diff": 0.01846705712378041,
+      "p9999_adjacent_diff": 0.02404389531388699,
+      "rms_last_30ms": 0.052594141608124687,
+      "rms_first_30ms": 0.07550413278281684,
+      "seam_jump_is_within_normal_range": true
+    },
+    "ffmpeg_ebur128_wav": {
+      "integrated_lufs": -24.0,
+      "lra_lu": 2.6,
+      "true_peak_dbfs": -11.7,
+      "gate_threshold_lufs": -34.0
+    },
+    "ffmpeg_ebur128_mp3": {
+      "integrated_lufs": -24.0,
+      "lra_lu": 2.6,
+      "true_peak_dbfs": -11.7,
+      "gate_threshold_lufs": -34.0
+    }
+  },
+  "stingers": {
+    "theme-hit.wav": {
+      "duration": 1.5,
+      "peak_dbfs": -1.44,
+      "lufs": -12.6
+    },
+    "transition.wav": {
+      "duration": 1.3,
+      "peak_dbfs": -1.06,
+      "lufs": -12.63
+    },
+    "finale.wav": {
+      "duration": 2.0,
+      "peak_dbfs": -1.06,
+      "lufs": -10.97
+    },
+    "ui-click.wav": {
+      "duration": 0.13,
+      "peak_dbfs": -4.0,
+      "lufs": -24.65
+    }
+  },
+  "stinger_ffmpeg": {
+    "theme-hit.wav": {
+      "integrated_lufs": -12.6,
+      "lra_lu": 0.0,
+      "true_peak_dbfs": -1.0,
+      "gate_threshold_lufs": -23.4
+    },
+    "transition.wav": {
+      "integrated_lufs": -12.6,
+      "lra_lu": 0.0,
+      "true_peak_dbfs": -1.1,
+      "gate_threshold_lufs": -23.1
+    },
+    "finale.wav": {
+      "integrated_lufs": -11.0,
+      "lra_lu": 0.0,
+      "true_peak_dbfs": -1.1,
+      "gate_threshold_lufs": -21.8
+    },
+    "ui-click.wav": {
+      "integrated_lufs": -70.0,
+      "lra_lu": 0.0,
+      "true_peak_dbfs": -3.8,
+      "gate_threshold_lufs": 0.0
+    }
+  },
+  "cues": {
+    "events": 19,
+    "sections": 12,
+    "beats": 96,
+    "shots": [
+      32.0,
+      33.0,
+      34.0,
+      35.0
+    ],
+    "boundary_events": [
+      0.0,
+      2.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0,
+      40.0,
+      44.0
+    ],
+    "has_ambient": true,
+    "has_stingers": true
+  }
+}

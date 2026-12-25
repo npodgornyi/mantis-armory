@@ -6,9 +6,9 @@ import { SPILL, burnt } from './spill.js';
 
 export const ramp = (s) => s.split(' ').map((c) => [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16)));
 export const RAMPS = {
-  amber: ramp('32161c 63302a a45f2e d3922f efbb42 fbdf79 fff7cf'), gun: ramp('0d0e13 181a20 25282f 363a42 4e535b 7b8188 c4c8c6'), rubber: ramp('08090c 111216 1c1e23 2b2e34 40444b 5d626a 8d9299'),
+  coat: ramp('0a1f13 143a22 235a31 3a7d3c 5da243 8dc851 c9ef82'), gun: ramp('0d0e13 181a20 25282f 363a42 4e535b 7b8188 c4c8c6'), rubber: ramp('08090c 111216 1c1e23 2b2e34 40444b 5d626a 8d9299'),
   steel: ramp('14171d 282d37 454d5a 6b7686 9ba8b6 d0d9e0 ffffff'), brass: ramp('2e1812 5c3418 935f1c c48d2f e6ba52 f9e08c fffad8'), red: ramp('2a070e 590f1b 971a26 d72f35 fa5a48 ffa57e ffeeda'),
-  lamp: ramp('2a2620 5b5340 978a60 d1c284 f3e7ad fff8dc ffffff'), bone: ramp('2f2a2c 57504c 8a8274 b8b09b d9d2bb f0ebd8 ffffff'),
+  lamp: ramp('3a1806 702d0b a84812 d96b1c f3942c ffc05a ffeea8'), bone: ramp('2a2720 514b3a 83795c b4a983 dbceaa f3e8c9 fffbea'),
 };
 export const ID = Object.fromEntries(Object.keys(RAMPS).map((k, i) => [k, i]));
 export const LIGHT = new THREE.Vector3(-0.42, 0.78, 0.6).normalize(), RAKE = 0.3;
@@ -37,8 +37,8 @@ export function createLook(sun) {
   const away = uniform(new THREE.Vector3()).onObjectUpdate(({ object }, self) => { const v = self.value.set(0, 0, 0); for (let o = object.parent; o?.userData.piece; o = o.parent) v.add(o.position); });
   // Colour of a thin film, 0 to 1 once round the colours: it wanders with the angle and a little from place to place. The pixel look carries it in the fraction of the ramp's number, see `colour` in post.js
   const film = (n, q) => fract(dot(n, V).mul(0.9).add(n.x.mul(0.5)).add(n.y.mul(0.35)).add(q.x.mul(0.17)).add(q.y.mul(0.1)).add(noise(q.mul(0.6)).mul(0.3)).add(2));
-  const slant = () => { const q = p.add(away); return q.x.add(q.y.mul(0.55)).add(q.z.mul(0.2)); }, top = () => smoothstep(1.3, 1.38, p.y).mul(step(p.y, 1.56));
-  const blast = () => U.flash.mul(smoothstep(-2, 4, p.x)).mul(N.x.abs().mul(0.3).add(max(N.y, 0).mul(0.35)).add(0.12)); // the flash of a shot on the gun itself
+  const slant = () => { const q = p.add(away); return q.x.add(q.y.mul(0.55)).add(q.z.mul(0.2)); }, top = () => smoothstep(1.54, 1.66, p.y).mul(step(p.y, 1.95));
+  const blast = () => U.flash.mul(smoothstep(-6, 8, p.x)).mul(N.x.abs().mul(0.3).add(max(N.y, 0).mul(0.35)).add(0.12)); // the flash of a shot on the gun itself
   const set = uniform(-1).onObjectUpdate(({ object }) => object.parent?.userData.set ?? -1); // which set of decals a mesh belongs to, -1 for all else
   const make = (fn, worn = false) => { const m = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide }); m.colorNode = Fn(() => { if (worn) If(set.greaterThan(-0.5), () => { const b = burnt(SPILL.toGun.mul(vec4(positionWorld, 1)).xyz); Discard(abs(set.sub(mix(SPILL.decals.x, SPILL.decals.y, b.x))).greaterThan(0.5)); }); const r = fn(); return vec3(r[0].add(r[2] ? 0 : tone.y).add(blast()), (r[1] ?? tone.x).add(film(N, p.add(away)).mul(0.9)), tone.z); })(); return m; };
   const turnedLight = (m, k) => shine(aux.x.mul(6.283), U.ring, m, k).mul(step(0.5, aux.z)); // only on what is turned, whose aux.z is 1

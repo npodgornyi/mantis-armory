@@ -3,3 +3,8 @@ dist/
 shots/
 src-tauri/target/
 src-tauri/gen/
+
+film/_capture/
+film/_frames/
+film/_check/
+.DS_Store
