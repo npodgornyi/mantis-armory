@@ -1,77 +1,58 @@
-# Пост в X / Twitter
+# Пост в X / Twitter — один пост, без треда
 
 Медиа: [`film/mantis-armory-reel.mp4`](../film/mantis-armory-reel.mp4) — **24 с, 1920×1080, 60 fps, со звуком**.
-Ссылка: https://npodgornyi.github.io/mantis-armory/
 Постеры: [`film/reel-poster-end.jpg`](../film/reel-poster-end.jpg), [`fire`](../film/reel-poster-fire.jpg),
 [`gold`](../film/reel-poster-gold.jpg), [`mantis`](../film/reel-poster-mantis.jpg).
 
----
-
-## Основной твит
+## Текст поста (рекомендуемый)
 
 ```text
-i rebuilt @azygod's pixel-art MANTIS rifle as a playable 3D site.
+kept seeing Opus 5.6 game dev posts, so i tried our api.
 
-rotate it, take it apart, switch 6 finishes, shoot it, add attachments. plus a 48s film.
+inspired by @azygod's MANTIS video (https://x.com/azygod/status/2136104291253244014), i rebuilt it as a playable 3D site.
+try it: https://npodgornyi.github.io/mantis-armory/
 
-free: npodgornyi.github.io/mantis-armory
-
-24s ↓
+188m tokens ≈ $3.57 at our current prices.
+Laser Blue release: https://laser.fortytwo.network/
 ```
 
-**Alt-text к видео:**
-> 24-second demo of MANTIS FIELD ARMORY: a playable 3D pixel-art rifle. It turns, comes apart into 61 parts, changes between 6 finishes, fires, reloads, fits attachments, opens a field manual and plays a 48-second film. Ends with the link npodgornyi.github.io/mantis-armory and a phone mockup.
+**275/280 символов по счётчику X** (каждая ссылка = 23; проверено на 29.12.2026).
+Всё в одном посте, без треда:
 
-## Ответ с прайсом (закрепить)
+- одна строка про Opus 5.6 → «tried our api»;
+- автор и его видео: **@azygod** + ссылка на оригинальный твит;
+- «i rebuilt it as a playable 3D site» → **try it** + ссылка на сайт;
+- **188m tokens ≈ $3.57 at our current prices**;
+- **Laser Blue release** → ссылка на релиз модели.
 
-```text
-price in tokens for a build like this: 225m all-in.
-this one took ~188m tokens and 446 model calls.
+## Alt-text к видео
 
-site + 48s film + 24s reel + music + deploy.
+> 24-second demo of MANTIS FIELD ARMORY: a playable 3D pixel-art rifle with a blue laser. It turns, comes apart into 61 parts, changes between 6 finishes, fires, reloads, fits attachments, opens a field manual and plays a 48-second film. Ends with the link npodgornyi.github.io/mantis-armory and a phone mockup.
 
-dm if you want one.
-```
+## Откуда $3.57
 
-> «225m all-in» — рекомендуемый прайс. «~188m» — фактический объём по логу DSH
-> (детали и вторая метрика без кэша — в [`PRICING.md`](PRICING.md)). Цифры обновляются
-> на момент финализации; поправьте перед публикацией, если хотите другую цену.
+Ровно 188m не бывает — это округление: **187 866 882 токена** (лог DSH, 446 вызовов, 2 субагента).
+По текущему прайсу [`fortytwo/laser-blue`](https://docs.fortytwo.network/docs/pricing) на 29.12.2026:
 
-## Ответ с кредитами
+| | Токенов | Цена / 1M | Стоимость |
+|---|---:|---:|---:|
+| Input (не кэш) | 8 347 599 | $0.225 | $1.878210 |
+| Cached input | 178 429 312 | $0.004 | $0.713717 |
+| Output (вкл. reasoning) | 1 089 971 | $0.90 | $0.980974 |
+| **Итого** | **187 866 882** | | **$3.572901 → $3.57** |
 
-```text
-original film: @azygod → x.com/azygod/status/2136104291253244014
-built on @dottermon's dotta-experiments (MIT) → github.com/aimrdy/dotta-experiments
+95% объёма — cached input по $0.004/M; поэтому 188M стоят $3.57, а не $42.
+Подробности и исходная разбивка — [`PRICING.md`](PRICING.md), [`token-usage.json`](token-usage.json).
 
-3D model, site, film, reel, music and copy are new for this build.
-```
+## Ссылки внутри поста
 
-## Русская версия (если нужна)
+- Оригинальное видео: https://x.com/azygod/status/2136104291253244014
+- Сайт (try it): https://npodgornyi.github.io/mantis-armory/
+- Релиз Laser Blue: https://laser.fortytwo.network/
+- Прайс (не в посте): https://docs.fortytwo.network/docs/pricing
 
-```text
-@azygod сделал пиксельную винтовку MANTIS. я пересобрал её в 3D-сайт, с которым можно играться.
-
-крутить, разбирать на 61 деталь, менять 6 финишей, стрелять, ставить обвес. плюс 48-секундный фильм.
-
-бесплатно: npodgornyi.github.io/mantis-armory
-
-демо 24с ↓
-```
-
-Пин:
-
-```text
-прайс в токенах за такой заказ: 225m all-in.
-на этот ушло ~188m токенов и 446 вызовов модели.
-
-сайт + 48с фильм + 24с рил + музыка + деплой.
-```
-
----
-
-### Перед публикацией
+## Перед публикацией
 
 - Загрузить `film/mantis-armory-reel.mp4` (38,6 МиБ, 1920×1080, 60 fps, H.264/AAC).
 - Проверить превью ссылки: `og:image` = `https://npodgornyi.github.io/mantis-armory/og.jpg` (1200×630).
-- Автор оригинала — `@azygod` — уже указан в первом предложении; движок — `@dottermon` — в ответе с кредитами.
 - Ничего не публиковалось автоматически.

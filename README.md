@@ -8,6 +8,7 @@ WebGPU-рендер «hi-bit» пикселями, разборка, стрел�
 > **Онлайн (GitHub Pages, бесплатно):** **https://npodgornyi.github.io/mantis-armory/**  
 > **Локально сейчас:** **http://localhost:4190/** (`vite preview`, production-сборка)  
 > **Исходники:** [github.com/npodgornyi/mantis-armory](https://github.com/npodgornyi/mantis-armory) · **Деплой:** [docs/DEPLOY.md](docs/DEPLOY.md)
+> **Laser Blue release:** https://laser.fortytwo.network/ · **Цены API:** https://docs.fortytwo.network/docs/pricing
 >
 > **Фильм:** [`film/mantis-field-film.mp4`](film/mantis-field-film.mp4) — 48 с, 1920×1080, 60 fps, H.264 + AAC 320k.  
 > **Рил для X (60 fps):** [`film/mantis-armory-reel.mp4`](film/mantis-armory-reel.mp4) — 24 с, 1920×1080, 60 fps, быстрый обзор всех возможностей; [постер](film/reel-poster-end.jpg) · [контакт-лист](film/reel-contact-sheet.jpg) · [готовые тексты поста](docs/TWEET.md).  
@@ -195,12 +196,14 @@ WebGPU-рендер «hi-bit» пикселями, разборка, стрел�
 [`screenshots/22-live-github-pages-1280.png`](screenshots/22-live-github-pages-1280.png).
 Подробности, передеплой и форк — [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
-## Прайс в токенах
+## Цена в токенах
 
-Фактический объём и рекомендуемый прайс — в [`docs/PRICING.md`](docs/PRICING.md).
-Коротко: **225M токенов all-in** за повтор такого пакета; себестоимость этого проекта —
-≈188M токенов по логу DSH (446 вызовов модели, 2 субагента; 8.35M нового ввода, 1.08M вывода,
-173.76M чтения из кэша). Если считать только новые input+output без кэша — 9.43M.
+**187 866 882 токена (≈188M) → $3.57** по текущим ценам Fortytwo API (`fortytwo/laser-blue`):
+$0.225/M input, $0.004/M cached input, $0.90/M output. В том числе 8.35M нового ввода,
+178.43M чтения из кэша, 1.09M вывода; 446 вызовов, 2 субагента.
+95% объёма — cached input, поэтому 188M стоят $3.57, а не $42.
+Расчёт и источник — [`docs/PRICING.md`](docs/PRICING.md) · [прайс](https://docs.fortytwo.network/docs/pricing) ·
+[Laser Blue release](https://laser.fortytwo.network/).
 
 ## Запуск
 

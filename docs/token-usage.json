@@ -32,13 +32,23 @@
     "totalTokens": 187866882
   },
   "freshInputPlusOutput": 9437570,
-  "recommendedPrice": {
-    "fullPackage": 225000000,
-    "armory": 125000000,
-    "film48": 50000000,
-    "reel24": 30000000,
-    "score": 20000000,
-    "qaDeploy": 10000000
-  },
-  "note": "Final recalculation after the blue-laser update, 24s reel and deployment; all deliverables live."
+  "note": "Final recalculation after the blue-laser update, 24s reel and deployment. API cost calculated with public Fortytwo Laser Blue prices on 2026-12-29.",
+  "apiCost": {
+    "model": "fortytwo/laser-blue",
+    "pricingAsOf": "2026-12-29",
+    "pricingSource": "https://docs.fortytwo.network/docs/pricing",
+    "unitUSDPerMillion": {
+      "input": 0.225,
+      "cachedInput": 0.004,
+      "output": 0.9
+    },
+    "calcUSD": {
+      "input": 1.878209775,
+      "cachedInput": 0.713717248,
+      "output": 0.9809739
+    },
+    "totalUSD": 3.572900923,
+    "roundedUSD": 3.57,
+    "note": "187,866,882 tokens = 188m rounded; 95% of tokens are cached input"
+  }
 }
