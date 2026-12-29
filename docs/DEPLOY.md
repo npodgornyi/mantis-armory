@@ -28,7 +28,7 @@
   0 ошибок консоли, 0 упавших сетевых запросов.
 - `curl -I https://npodgornyi.github.io/mantis-armory/` → `HTTP/2 200`;
   `og.jpg` → `HTTP/2 200`, `content-type: image/jpeg`.
-- Workflow runs: `51818410600` — success (34 s) на коммите `5510d66` (финальный: синий лазер, 24с рил, новый текст); `51805467936` — success (34 s) на `048d1d2`; `51796809652` — success (39 s) на `f5e5e9b` (первый деплой).
+- Workflow runs: `52547326833` — success (34 s) на коммите `465bd0b` (15-секундный тизер без музыки, новый текст); `51818410600` — success (34 s) на `5510d66` (синий лазер); `51805467936` — success (34 s) на `048d1d2`; `51796809652` — success (39 s) на `f5e5e9b` (первый деплой).
 - Live-ассеты после деплоя: `og.jpg` → 200 image/jpeg 169 229 B; `audio/teaser-sfx.wav` →
   200 audio/wav 2 880 044 B; `reel-mobile.jpg` → 200 image/jpeg 71 243 B; `audio/score.mp3` → 200 1 921 920 B.
 - `docs/deploy-test.json` перезапущен после финального деплоя — **6/6 PASS**, 0 errors / 0 failed requests.
