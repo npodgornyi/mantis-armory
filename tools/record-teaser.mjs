@@ -1,15 +1,15 @@
-// Records the 32-second 60 fps feature reel for the X/Twitter post.
+// Records the 15-second 60 fps no-music teaser for the X/Twitter post.
 // Real production build, real pointer gestures, scripted camera/API actions, custom kinetic titles,
 // 32 s soundtrack edit (score 0-12 + 28-48), CDP screencast -> 1920x1080 60 fps.
-//   node tools/record-reel.mjs
+//   node tools/record-teaser.mjs
 import { launch, URL as ROOT_URL } from './browser.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, linkSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync, copyFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
-const ROOT = process.cwd(), CAP = join(ROOT, 'film', '_reel-capture'), FR = join(ROOT, 'film', '_reel-frames');
-const FPS = 60, TOTAL = 24 * FPS, DURATION = 24.0;
+const ROOT = process.cwd(), CAP = join(ROOT, 'film', '_teaser-capture'), FR = join(ROOT, 'film', '_teaser-frames');
+const FPS = 60, TOTAL = 15 * FPS, DURATION = 15.0;
 rmSync(CAP, { recursive: true, force: true }); rmSync(FR, { recursive: true, force: true });
 mkdirSync(CAP, { recursive: true }); mkdirSync(FR, { recursive: true });
 
@@ -63,7 +63,7 @@ const CSS = `
 #reel-ui .reel-ripple{position:fixed;z-index:1340;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid var(--reel-accent);border-radius:50%;pointer-events:none;animation:reelRipple .45s ease-out forwards}
 @keyframes reelRipple{from{opacity:1;scale:.4}to{opacity:0;scale:3.6}}
 
-#reel-ui .reel-end{position:fixed;inset:0;z-index:1180;display:flex;align-items:center;justify-content:center;gap:60px;padding:56px 76px;box-sizing:border-box;background:radial-gradient(60% 70% at 42% 46%,#101a12 0,#070b08 58%,#040604 100%);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+#reel-ui .reel-end{position:fixed;inset:0;z-index:1180;display:flex;align-items:center;justify-content:center;gap:60px;padding:56px 76px;box-sizing:border-box;background:radial-gradient(60% 70% at 42% 46%,#101a12 0,#070b08 58%,#040604 100%);opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
 #reel-ui .reel-end.on{opacity:1;visibility:visible;transition-delay:0s}
 #reel-ui .reel-end::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(239,238,227,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(239,238,227,.04) 1px,transparent 1px);background-size:38px 38px;-webkit-mask-image:radial-gradient(ellipse at 44% 48%,#000,transparent 76%);mask-image:radial-gradient(ellipse at 44% 48%,#000,transparent 76%)}
 #reel-ui .reel-end::after{content:'';position:absolute;inset:0;background:radial-gradient(48% 48% at 38% 44%,color-mix(in srgb,var(--reel-accent) 15%,transparent),transparent 100%);pointer-events:none}
@@ -94,15 +94,15 @@ const CSS = `
 const HTML = `
 <div id="reel-ui">
   <div class="reel-open" id="reel-open">
-    <div class="ro-top"><span>MANTIS FIELD ARMORY</span><span>after @azygod's pixel film</span></div>
+    <div class="ro-top"><span>MANTIS FIELD ARMORY</span><span>15 SECOND TEASER</span></div>
     <div class="ro-core">
       <div class="ro-mark">${MARK}</div>
       <div class="ro-name">MANTIS</div>
-      <div class="ro-tag">a 3D pixel-art rifle you can play with.</div>
-      <div class="ro-meta">M-07 MODULAR CARBINE <i>·</i> 6 FINISHES <i>·</i> 61 PARTS <i>·</i> 24 SECONDS</div>
+      <div class="ro-tag">a playable 3D pixel-art rifle.</div>
+      <div class="ro-meta">M-07 MODULAR CARBINE <i>·</i> 6 FINISHES <i>·</i> 61 PARTS <i>·</i> 15 SECONDS</div>
       <div class="ro-rule"></div>
     </div>
-    <div class="ro-bottom"><span>DRAG · EXPLODE · RECOLOUR · FIRE</span><span>● LIVE IN YOUR BROWSER</span></div>
+    <div class="ro-bottom"><span>DRAG · EXPLODE · FIRE</span><span>● LIVE IN YOUR BROWSER</span></div>
   </div>
 
   <div class="reel-head" id="reel-head">
@@ -118,11 +118,11 @@ const HTML = `
       <div class="re-kicker">MANTIS FIELD ARMORY <i>·</i> M-07</div>
       <div class="re-mark">${MARK}</div>
       <h2 class="re-title">MANTIS</h2>
-      <p class="re-tag">a 3D pixel-art rifle you can play with.</p>
+      <p class="re-tag">your turn.</p>
       <div class="re-feats"><span>6 FINISHES</span><i>·</i><span>61 PARTS</span><i>·</i><span>5 MODULES</span><i>·</i><span>4 VIEWS</span><i>·</i><span>48s FILM</span></div>
-      <div class="re-url"><span>PLAY NOW</span><b>npodgornyi.github.io/mantis-armory</b><i>→</i></div>
+      <div class="re-url"><span>TRY IT</span><b>npodgornyi.github.io/mantis-armory</b><i>→</i></div>
       <div class="re-meta">FREE · DESKTOP + MOBILE · SOUND ON</div>
-      <div class="re-credit">original pixel film: @azygod · engine: @dottermon's dotta-experiments (MIT)</div>
+      <div class="re-credit">original video: @azygod · built with @fortytwo Laser Blue</div>
     </div>
     <div class="re-end-right">
       <div class="re-phone"><div class="re-phone-top"></div><img src="__MOBILE__" alt=""></div>
@@ -145,7 +145,7 @@ await page.waitForFunction(() => window.mantis?.ready === true, null, { timeout:
 await page.waitForFunction(() => document.querySelector('#app')?.classList.contains('is-ready'), null, { timeout: 30000 });
 await page.waitForTimeout(2600);
 
-// Mute the site's own audio (we mux the 32 s reel score separately) and snap to the hero pose.
+// Mute the site's own audio (we mux the teaser SFX separately) and snap to the hero pose.
 await page.evaluate(() => {
   const a = window.__shell.audio;
   if (a.snapshot().pref) a.toggle();
@@ -164,7 +164,7 @@ const setup = await page.evaluate(({ css, html }) => {
   const ui = document.getElementById('reel-ui');
   const $ = (id) => document.getElementById(id);
   const open = $('reel-open'), head = $('reel-head'), hk = $('rh-kick'), ht = $('rh-title'), hs = $('rh-sub'), pill = $('reel-pill'), end = $('reel-end'), flashEl = $('reel-flash'), fade = $('reel-fade'), cur = $('reel-cursor');
-  const audio = new Audio(new URL('audio/reel-score.wav', document.baseURI).href); audio.preload = 'auto'; audio.volume = 1;
+  const audio = new Audio(new URL('audio/teaser-sfx.wav', document.baseURI).href); audio.preload = 'auto'; audio.volume = 1;
   window.__reelAudio = audio;
   const R = window.__reel = { audio, cx: 960, cy: 520 };
   R.flash = (strength = .11, ms = 260) => { try { flashEl.animate([{ opacity: strength }, { opacity: 0 }], { duration: ms, easing: 'ease-out' }); } catch {} };
@@ -177,6 +177,7 @@ const setup = await page.evaluate(({ css, html }) => {
   R.hideHead = () => head.classList.remove('on');
   R.setPill = (t) => { pill.textContent = t; pill.classList.add('on'); };
   R.hidePill = () => pill.classList.remove('on');
+  R.showEnd = () => { document.documentElement.style.setProperty('--accent', '#b9f07d'); document.documentElement.style.setProperty('--accent-hi', '#e3ffc2'); document.documentElement.style.setProperty('--accent-deep', '#20361f'); end.classList.add('on'); R.hideHead(); R.hidePill(); R.cursorHide(); };
   R.cursorShow = () => cur.classList.add('vis');
   R.cursorHide = () => cur.classList.remove('vis');
   addEventListener('pointermove', (e) => { R.cx = e.clientX; R.cy = e.clientY; cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; cur.classList.add('vis'); }, true);
@@ -209,60 +210,37 @@ const setup = await page.evaluate(({ css, html }) => {
     requestAnimationFrame(step);
   };
 
-  at(0.58, () => open.classList.add('is-out'));
-  at(0.72, () => { R.setHead('MANTIS FIELD ARMORY — M-07', 'DRAG. ZOOM. FIRE.', 'a 3D pixel-art rifle in your browser.'); R.flash(.1, 280); });
-  at(0.80, () => R.orbitDrag());
-  at(1.62, () => R.wheel(-320));
-  at(1.82, () => R.wheel(-240));
-  at(2.04, () => { try { window.mantis.view(0); } catch {} });
-  at(2.12, () => R.setHead('01 — EXPLODE', '61 PARTS.', 'click to take it apart.'));
-  at(2.30, () => R.cursorToSel('#act-explode', 190));
-  at(2.50, () => R.press('#act-explode'));
-  at(3.86, () => R.setHead('02 — ASSEMBLE', 'PUT IT BACK.', 'click again.'));
-  at(3.98, () => R.press('#act-explode'));
-  at(5.24, () => R.setHead('03 — FINISHES', '6 FINISHES.', '01 — MANTIS'));
-  at(5.30, () => { theme(0); R.setSub('01 — MANTIS'); R.flash(.12, 200); });
-  at(5.63, () => { theme(1); R.setSub('02 — SCORCHED'); R.flash(.12, 180); });
-  at(5.96, () => { theme(2); R.setSub('03 — BLACKOUT'); R.flash(.12, 180); });
-  at(6.29, () => { theme(3); R.setSub('04 — POLAR'); R.flash(.12, 180); });
-  at(6.62, () => { theme(4); R.setSub('05 — ORCHID'); R.flash(.12, 180); });
-  at(6.95, () => { theme(5); R.setSub('06 — GOLD'); R.flash(.12, 180); });
-  at(8.0, () => { try { window.mantis.view(2); } catch {} fire(); R.setHead('04 — FIELD TEST', '720 RPM.', '4 views · casings · smoke'); });
-  at(8.14, fire); at(8.28, fire);
-  at(8.55, () => { try { window.mantis.view(1); } catch {} });
-  at(9.0, fire);
-  at(9.46, () => { try { window.mantis.view(0); } catch {} });
-  at(10.0, fire);
-  at(10.46, () => { try { window.mantis.view(3); } catch {} });
-  at(11.0, fire);
-  at(11.06, () => R.setHead('05 — RELOAD', 'SWAP THE DRUM.', 'press R'));
-  at(11.08, () => R.cursorToSel('#act-reload', 190));
-  at(11.16, () => { try { window.mantis.view(0); } catch {} });
-  at(11.34, () => R.press('#act-reload'));
-  at(11.72, () => R.cursorHide());
-  at(12.0, () => R.setHead('06 — LOADOUT', '5 MODULES.', 'tap to fit'));
-  at(12.06, () => R.cursorToSel('[data-load="laser"]', 160));
-  at(12.28, () => R.press('[data-load="laser"]'));
-  at(12.42, () => R.cursorToSel('[data-load="suppressor"]', 130));
-  at(12.60, () => R.press('[data-load="suppressor"]'));
-  at(12.74, () => R.cursorToSel('[data-load="prism"]', 130));
-  at(12.92, () => R.press('[data-load="prism"]'));
-  at(13.04, () => R.cursorHide());
-  at(13.05, () => R.setHead('07 — REFERENCE', 'FIELD MANUAL.', 'specs · finishes · controls'));
-  at(13.08, () => R.cursorToSel('#btn-manual', 190));
-  at(13.28, () => R.press('#btn-manual'));
-  at(13.48, () => R.hideHead());
-  at(13.52, () => R.tweenCursor(960, 500, 160));
-  at(13.60, () => R.scrollManual(500, 280));
-  at(13.96, () => R.press('#manual-close'));
-  at(14.02, () => R.cursorToSel('#btn-film', 180));
-  at(14.20, () => R.press('#btn-film'));
-  at(14.30, () => { R.hideHead(); R.setPill('● 48-SECOND FIELD FILM — INCLUDED'); });
-  at(14.36, () => R.cursorHide());
-  at(20.0, () => { document.documentElement.style.setProperty('--accent', '#b9f07d'); document.documentElement.style.setProperty('--accent-hi', '#e3ffc2'); document.documentElement.style.setProperty('--accent-deep', '#20361f'); end.classList.add('on'); R.hidePill(); R.hideHead(); R.cursorHide(); });
-  at(23.42, () => fade.classList.add('on'));
+  at(0.42, () => open.classList.add('is-out'));
+  at(0.55, () => { R.setHead('MANTIS FIELD ARMORY — M-07', 'DRAG. ZOOM. FIRE.', 'a playable 3D pixel-art rifle.'); R.flash(.1, 260); });
+  at(0.62, () => R.orbitDrag());
+  at(1.34, () => R.wheel(-320));
+  at(1.52, () => R.wheel(-240));
+  at(1.76, () => { try { window.mantis.view(0); } catch {} });
+  at(1.82, () => R.setHead('01 — EXPLODE', '61 PARTS.', 'click to take it apart.'));
+  at(1.96, () => R.cursorToSel('#act-explode', 180));
+  at(2.16, () => R.press('#act-explode'));
+  at(3.30, () => R.setHead('02 — ASSEMBLE', 'PUT IT BACK.', 'click again.'));
+  at(3.46, () => R.press('#act-explode'));
+  at(4.55, () => R.cursorHide());
+  at(4.82, () => R.setHead('03 — FIELD TEST', '720 RPM.', '4 views · casings · smoke'));
+  at(4.86, () => { try { window.mantis.view(2); } catch {} });
+  at(5.10, fire); at(5.24, fire); at(5.38, fire);
+  at(5.68, () => { try { window.mantis.view(1); } catch {} });
+  at(5.95, fire);
+  at(6.30, () => { try { window.mantis.view(0); } catch {} });
+  at(6.55, fire); at(6.69, fire); at(6.83, fire);
+  at(7.18, () => { try { window.mantis.view(3); } catch {} });
+  at(7.42, fire);
+  at(7.68, () => { try { window.mantis.view(0); } catch {} });
+  at(7.80, () => R.setHead('04 — RELOAD', 'RELOAD.', 'press R'));
+  at(7.82, () => R.cursorToSel('#act-reload', 190));
+  at(8.10, () => R.press('#act-reload'));
+  at(8.45, () => R.cursorHide());
+  at(9.12, () => R.setHead('MORE ON THE SITE', '6 FINISHES. 5 MODULES.', '4 views · 48s film · free in your browser'));
+  at(9.85, fire); at(9.99, fire); at(10.13, fire);
+  at(14.30, () => fade.classList.add('on'));
   TL.sort((a, b) => a[0] - b[0]);
-  R.duration = 24.0;
+  R.duration = 15.0;
   R.start = async () => {
     try { await audio.play(); } catch (e) { console.warn('reel play', e); }
     let next = 0; const t0 = performance.now();
@@ -309,10 +287,12 @@ await page.evaluate(() => window.__reel.start());
 await page.waitForFunction(() => (window.__reelAudio?.currentTime || 0) > 0.12, null, { timeout: 20000 });
 const m1 = await page.evaluate(() => ({ epoch: Date.now() / 1000, ct: window.__reelAudio.currentTime }));
 const audioStart = m1.epoch - m1.ct;
-console.log('reel audio started; click->audio', (audioStart - clickEpoch).toFixed(3), 's; frames', frames.length);
+console.log('teaser audio started; click->audio', (audioStart - clickEpoch).toFixed(3), 's; frames', frames.length);
 
-// Everything in the reel is driven by the in-page audio clock; just let the outro play.
-await until(23.96); await sleep(220);
+// Everything in the teaser is driven by the in-page audio clock; let the 15 s clock finish.
+await sleep(Math.max(0, (audioStart + 10.40) * 1000 - Date.now()));
+await page.evaluate(() => window.__reel.showEnd());
+await until(14.96); await sleep(220);
 
 await cdp.send('Page.stopScreencast').catch(() => {});
 await sleep(250);
@@ -330,26 +310,26 @@ for (let i = 0; i < TOTAL; i++) {
 }
 const span = frames.length ? frames[frames.length - 1].ts - frames[0].ts : 0;
 const rec = { audioStart, clickEpoch, frames: frames.length, captureSpan: +span.toFixed(3), captureFps: +(frames.length / Math.max(0.01, span)).toFixed(2), mapped, fps: FPS, width: 1920, height: 1080, duration: DURATION, errors: errs, recordedAt: new Date().toISOString() };
-writeFileSync(join(ROOT, 'film', 'reel-recording.json'), JSON.stringify(rec, null, 2));
+writeFileSync(join(ROOT, 'film', 'teaser-recording.json'), JSON.stringify(rec, null, 2));
 
-const out = join(ROOT, 'film', 'mantis-armory-reel.mp4');
+const out = join(ROOT, 'film', 'mantis-armory-teaser.mp4');
 console.log('encoding', out, '...');
 execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error',
   '-framerate', String(FPS), '-i', join(FR, 'f_%05d.jpg'),
-  '-i', join(ROOT, 'film', 'reel-score.wav'),
+  '-i', join(ROOT, 'film', 'teaser-sfx.wav'),
   '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p',
   '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
   '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-level', '4.2', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
   '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-t', String(DURATION), '-shortest', out], { stdio: 'inherit' });
 
-for (const [t, name] of [[1.22, 'reel-poster-mantis.jpg'], [7.70, 'reel-poster-gold.jpg'], [9.10, 'reel-poster-fire.jpg'], [21.0, 'reel-poster-end.jpg']]) {
+for (const [t, name] of [[0.95, 'teaser-poster-hero.jpg'], [2.85, 'teaser-poster-explode.jpg'], [5.22, 'teaser-poster-fire.jpg'], [11.6, 'teaser-poster-end.jpg']]) {
   const idx = Math.min(TOTAL - 1, Math.round(t * FPS));
   copyFileSync(join(FR, `f_${String(idx).padStart(5, '0')}.jpg`), join(ROOT, 'film', name));
 }
 const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,avg_frame_rate,channels,sample_rate,bit_rate,pix_fmt', '-of', 'json', out]).toString());
 const sha = createHash('sha256').update(readFileSync(out)).digest('hex');
 rec.output = { ...probe, sha256: sha, bytes: statSync(out).size };
-writeFileSync(join(ROOT, 'film', 'reel-recording.json'), JSON.stringify(rec, null, 2));
+writeFileSync(join(ROOT, 'film', 'teaser-recording.json'), JSON.stringify(rec, null, 2));
 console.log('done:', out, (statSync(out).size / 1048576).toFixed(1), 'MB', 'sha256', sha.slice(0, 16));
 rmSync(CAP, { recursive: true, force: true }); rmSync(FR, { recursive: true, force: true });
 await browser.close();

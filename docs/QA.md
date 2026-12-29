@@ -157,7 +157,7 @@ Playwright-core, 1920×1080, macOS). Машинные отчёты лежат р
   (public, MIT) · HTTPS включён.
 - Workflow [`.github/workflows/pages.yml`](../.github/workflows/pages.yml): push в `main` → `npm ci`
   → `npm run build` → `upload-pages-artifact` → `deploy-pages`; Pages включён в режиме
-  `build_type: workflow`. Финальный run `51818410600` — success, 34 с (коммит `5510d66`: синий лазер, 24с рил); `51805467936` — 34 с на `048d1d2`; первый `51796809652` — 39 с.
+  `build_type: workflow`. Финальный run `51818410600` — success, 34 с (коммит `5510d66`: синий лазер, 24с рил); `51805467936` — 34 с на `048d1d2`; первый `51796809652` — 39 с. Следующий деплой (тизер + новый текст) — см. `docs/DEPLOY.md`.
 - `node tools/deploy-test.mjs` → **6/6 PASS**, `docs/deploy-test.json`,
   `screenshots/22-live-github-pages-1280.png`, `23-live-film-1280.png`:
   загрузка с подпути `/mantis-armory/`, `score.src` и `ambient.src` резолвятся в
@@ -168,41 +168,40 @@ Playwright-core, 1920×1080, macOS). Машинные отчёты лежат р
   и все аудио-URL корректны. Это подтверждает, что `base: './'` + `document.baseURI` работают.
 - Подробности и передеплой — [`DEPLOY.md`](DEPLOY.md).
 
-## 7. Рил для X — 24.000 с, 1920×1080, 60 fps
+## 7. Тизер для X — 15.000 с, 1920×1080, 60 fps, без музыки
 
-Файл: [`../film/mantis-armory-reel.mp4`](../film/mantis-armory-reel.mp4) ·
-[`../film/reel-recording.json`](../film/reel-recording.json) ·
-[`../film/reel-cues.json`](../film/reel-cues.json) ·
-[`../film/reel-contact-sheet.jpg`](../film/reel-contact-sheet.jpg) (32 кадра) ·
-постеры `reel-poster-{mantis,gold,fire,end}.jpg`.
+Файл: [`../film/mantis-armory-teaser.mp4`](../film/mantis-armory-teaser.mp4) ·
+[`../film/teaser-recording.json`](../film/teaser-recording.json) ·
+[`../film/teaser-cues.json`](../film/teaser-cues.json) ·
+[`../film/teaser-contact-sheet.jpg`](../film/teaser-contact-sheet.jpg) (30 кадров) ·
+постеры `teaser-poster-{hero,explode,fire,end}.jpg`.
 
-- **Версия 3 — проще и быстрее:** 32 с → **24 с**, высокоэнергетичный монтаж скора
-  (MANTIS drop → GOLD → action → finale → outro), короткие подписи (1–3 слова),
-  без пафосных слоганов, 20+ смен кадра/ракурса; открытие сразу с drop.
-- **Формат:** 24.000 с; 1920×1080; **60 fps** CFR; H.264 High, yuv420p, BT.709, CRF16;
-  **40 440 594 байт (38.6 МиБ)**, 13.48 Мбит/с; AAC-LC 320k, 48 kHz stereo;
-  `SHA-256 = 548fae86bdff38d1e9a68a213c2162a46e0a247635f31c57a84d1c861c00fb2e`.
-- **Захват:** CDP screencast (JPEG q88, реальные таймстемпы) — **1325 кадров за 24.233 с = 54.68 fps**,
-  раскладка на точную сетку 60 fps × 24 с = **1440 кадров**. 0 ошибок консоли/pageerror.
-- **Звук:** `reel-score.wav` = монтаж `score.wav`: MANTIS drop (8–12) + GOLD (28–32) +
-  action (32–40) + finale (40–44) + outro (44–48); 24.000 с; −13.4 LUFS, TP −1.2 dBFS.
-  Декодированная дорожка MP4 против WAV: lag 0 сэмплов; корреляция 0.99903 / 0.99935 /
-  0.99834 на окнах 1–5 / 8–12 / 16–20 с.
-- **Сценарий (32 контрольных кадра):** 0–0.6 бренд-карточка; 0.8–2.0 drag-орбита + wheel-зум;
-  2.1–5.2 EXPLODE → 61 PARTS → сборка; 5.3–8.0 шесть финишей каждые ~0.33 с
-  (MANTIS → SCORCHED → BLACKOUT → POLAR → ORCHID → GOLD); 8.0–11.2 очередь с акцентами
-  на 8/9/10/11 с и быстрые смены четырёх ракурсов; 11.1–12.0 перезарядка; 12.0–13.0
-  три клика модулей (LASER, SUPP., PRISM) → 5 MODULES; 13.05–14.2 Field Manual
-  (открытие + быстрый скролл); 14.2–20.0 фильм (прелюдия → exploded-сцена);
-  ~20.5 финальная карточка с URL и телефоном; 23.42 fade.
-- **Синий лазер:** после перекраски луча/засветки (`BLUE`) пересняты и фильм, и рил,
-  и все скриншоты; красной осталась только сетка прицела.
-- **Все действия** (drag, wheel, клики, скролл, reload, manual, film) выполняются в самой
-  странице по аудио-часу (PointerEvent/WheelEvent и `.click()` по тем же обработчикам);
-  оверлей-курсор, ripple, титры, flash и таймлайн — тоже в странице. Рассинхрона нет.
-- **Вручную просмотрены** 32 контрольных кадра + 13 кадров вокруг перехода к финальной
-  карточке. Мелочь: карточка проявляется на ~20.5 с (примерно на 0.5 с позже outro-бита);
-  это переход, а не баг. В финальной карточке видны кредиты **@azygod** и **@dottermon**.
+- **Что изменилось:** 24-секундный рил с музыкой и парадом шести финишей заменён на
+  15-секундный тизер. В кадре только **MANTIS** (один финиш); нет монтажа всех финишей,
+  Field Manual, фильма и загрузки модулей — всё это осталось на сайте. Музыки нет:
+  только SFX. Финальная карточка ведёт на сайт: «your turn. / TRY IT → URL».
+- **Формат:** 15.000 с; 1920×1080; **60 fps** CFR; H.264 High, yuv420p, BT.709, CRF16;
+  **22 713 597 байт (21.7 МиБ)**, 12.11 Мбит/с; AAC-LC 48 kHz stereo (320k nominal);
+  `SHA-256 = f98443e6b5b18af3130b35e82206d2f7375c2e358556cbc455fc21ef569e5ecf`.
+- **Захват:** CDP screencast (JPEG q88) — **829 кадров за 15.499 с = 53.49 fps**,
+  раскладка на 60 fps × 15 с = **900 кадров**. 0 ошибок консоли/pageerror.
+- **Звук:** `teaser-sfx.wav` (15.000 с; **−16.7 LUFS**, TP **−1.0 dBFS**). 11 выстрелов
+  (`shot-0..2.ogg`) в 5.10, 5.24, 5.38, 5.95, 6.55, 6.69, 6.83, 7.42, 9.85, 9.99, 10.13 с;
+  перезарядка (`back/magOut/magAt/magIn/forth`), тиканье деталей при разборке/сборке,
+  shell-гильзы, ui-click. `score.wav` / `reel-score.wav` не использованы.
+  Декодированная дорожка MP4 против WAV: **lag 0**, corr **0.9999**.
+- **Сценарий (30 контрольных кадров):** 0.15 бренд-карточка; 0.55–1.76 drag + wheel-зум;
+  1.82–4.8 EXPLODE → 61 PARTS → сборка; 4.82–7.68 очередь — 8 выстрелов в четырёх
+  ракурсах (акценты 5.1 / 5.95 / 6.55 / 7.42); 7.8 RELOAD; 9.12 «MORE ON THE SITE —
+  6 FINISHES. 5 MODULES. / 4 views · 48s film · free in your browser»; 9.85 / 9.99 / 10.13
+  три финальных выстрела; ~11.1 финальная карточка «MANTIS / your turn. / TRY IT → URL»;
+  14.30 fade; 15.0 конец.
+- **Финальная карточка:** «your turn.» + «TRY IT → npodgornyi.github.io/mantis-armory» +
+  телефон + «original video: @azygod · built with @fortytwo Laser Blue»; видна ~11.1–14.3 с.
+- **Проверка:** 30-кадровый contact sheet, 4 постера; отдельно просмотрены кадры 9.78–11.4
+  (финальные выстрелы и переход к карточке); audio lag 0; 0 ошибок. Текст поста — `TWEET.md`.
+- **Честно:** человеческая прослушка в headless не проводилась; громкость/пики/синхрон
+  проверены инструментально (ebur128, корреляция).
 
 ## 8. Что осталось / ограничения
 

@@ -1,0 +1,49 @@
+{
+  "title": "MANTIS FIELD ARMORY — 15s teaser",
+  "duration": 15.0,
+  "fps": 60,
+  "music": false,
+  "note": "one finish only (MANTIS) — no finish montage; SFX only: gunshots, reload, explode/assemble ticks, UI clicks",
+  "shots": [
+    5.1,
+    5.24,
+    5.38,
+    5.95,
+    6.55,
+    6.69,
+    6.83,
+    7.42,
+    9.85,
+    9.99,
+    10.13
+  ],
+  "view_changes": [
+    [
+      4.86,
+      2
+    ],
+    [
+      5.68,
+      1
+    ],
+    [
+      6.3,
+      0
+    ],
+    [
+      7.18,
+      3
+    ],
+    [
+      7.68,
+      0
+    ]
+  ],
+  "explode": 2.16,
+  "assemble": 3.46,
+  "reload": 8.1,
+  "more_on_site": 9.12,
+  "endcard": 10.4,
+  "fade": 14.3,
+  "audio_file": "teaser-sfx.wav"
+}

@@ -1,13 +1,14 @@
 # Пост в X / Twitter — один пост, без треда
 
-Медиа: [`film/mantis-armory-reel.mp4`](../film/mantis-armory-reel.mp4) — **24 с, 1920×1080, 60 fps, со звуком**.
-Постеры: [`film/reel-poster-end.jpg`](../film/reel-poster-end.jpg), [`fire`](../film/reel-poster-fire.jpg),
-[`gold`](../film/reel-poster-gold.jpg), [`mantis`](../film/reel-poster-mantis.jpg).
+Медиа: [`film/mantis-armory-teaser.mp4`](../film/mantis-armory-teaser.mp4) — **15 с, 1920×1080, 60 fps, без музыки: только выстрелы и звуки механики**.
+Постеры: [`teaser-poster-end.jpg`](../film/teaser-poster-end.jpg), [`hero`](../film/teaser-poster-hero.jpg),
+[`explode`](../film/teaser-poster-explode.jpg), [`fire`](../film/teaser-poster-fire.jpg) ·
+контакт-лист: [`teaser-contact-sheet.jpg`](../film/teaser-contact-sheet.jpg).
 
-## Текст поста (рекомендуемый)
+## Вариант A — твой текст после редактуры (X Premium, 356 символов)
 
 ```text
-kept seeing Opus 5.6 game dev posts, so i tried our api.
+i've seen some hype about scene generation and game dev recently, so i decided to experiment and create something with the @fortytwo API.
 
 inspired by @azygod's MANTIS video (https://x.com/azygod/status/2136104291253244014), i rebuilt it as a playable 3D site.
 try it: https://npodgornyi.github.io/mantis-armory/
@@ -16,33 +17,29 @@ try it: https://npodgornyi.github.io/mantis-armory/
 Laser Blue release: https://laser.fortytwo.network/
 ```
 
-**275/280 символов по счётчику X** (каждая ссылка = 23; проверено на 29.12.2026).
-Всё в одном посте, без треда:
+Что поправлено: `have seen` → `i've seen`, `gamedev` → `game dev`, `expiriment` → `experiment`,
+`@fortytwo api` → `the @fortytwo API`, `and decided` → `, so i decided`. Смысл и ссылки твои.
 
-- одна строка про Opus 5.6 → «tried our api»;
-- автор и его видео: **@azygod** + ссылка на оригинальный твит;
-- «i rebuilt it as a playable 3D site» → **try it** + ссылка на сайт;
-- **188m tokens ≈ $3.57 at our current prices**;
-- **Laser Blue release** → ссылка на релиз модели.
+**356 символов** — в обычный лимит X (280) не влезает; это вариант для X Premium / long post.
+
+## Вариант B — под обычный лимит, 279/280
+
+```text
+i've seen some hype about scene generation and game dev, so i tried the @fortytwo API.
+
+inspired by @azygod's MANTIS video, i rebuilt it as a playable 3D site.
+try it: https://npodgornyi.github.io/mantis-armory/
+
+188m tokens ≈ $3.57 at our current prices.
+Laser Blue release: https://laser.fortytwo.network/
+```
+
+Здесь нет ссылки на исходный твит (но `@azygod` на месте) — иначе 280 не хватает.
+Если аккаунт с X Premium, лучше брать вариант A: там и автор, и видео по ссылке.
 
 ## Alt-text к видео
 
-> 24-second demo of MANTIS FIELD ARMORY: a playable 3D pixel-art rifle with a blue laser. It turns, comes apart into 61 parts, changes between 6 finishes, fires, reloads, fits attachments, opens a field manual and plays a 48-second film. Ends with the link npodgornyi.github.io/mantis-armory and a phone mockup.
-
-## Откуда $3.57
-
-Ровно 188m не бывает — это округление: **187 866 882 токена** (лог DSH, 446 вызовов, 2 субагента).
-По текущему прайсу [`fortytwo/laser-blue`](https://docs.fortytwo.network/docs/pricing) на 29.12.2026:
-
-| | Токенов | Цена / 1M | Стоимость |
-|---|---:|---:|---:|
-| Input (не кэш) | 8 347 599 | $0.225 | $1.878210 |
-| Cached input | 178 429 312 | $0.004 | $0.713717 |
-| Output (вкл. reasoning) | 1 089 971 | $0.90 | $0.980974 |
-| **Итого** | **187 866 882** | | **$3.572901 → $3.57** |
-
-95% объёма — cached input по $0.004/M; поэтому 188M стоят $3.57, а не $42.
-Подробности и исходная разбивка — [`PRICING.md`](PRICING.md), [`token-usage.json`](token-usage.json).
+> 15-second teaser for MANTIS FIELD ARMORY: a playable 3D pixel-art rifle with a blue laser. The green MANTIS rifle turns, breaks into 61 parts and snaps back together, fires across four camera views, and reloads. No music — only gunshots and mechanical sounds. Ends with: your turn. try it at npodgornyi.github.io/mantis-armory.
 
 ## Ссылки внутри поста
 
@@ -51,8 +48,18 @@ Laser Blue release: https://laser.fortytwo.network/
 - Релиз Laser Blue: https://laser.fortytwo.network/
 - Прайс (не в посте): https://docs.fortytwo.network/docs/pricing
 
+## Откуда $3.57
+
+187 866 882 токена (≈188m), 446 вызовов, 2 субагента. По прайсу
+[`fortytwo/laser-blue`](https://docs.fortytwo.network/docs/pricing) на 29.12.2026:
+8 347 599 input × $0.225/M = $1.878210; 178 429 312 cached input × $0.004/M = $0.713717;
+1 089 971 output × $0.90/M = $0.980974. Итого **$3.572901 → $3.57**.
+95% объёма — cached input, поэтому 188m стоят $3.57, а не $42.
+Подробности — [`PRICING.md`](PRICING.md), [`token-usage.json`](token-usage.json).
+
 ## Перед публикацией
 
-- Загрузить `film/mantis-armory-reel.mp4` (38,6 МиБ, 1920×1080, 60 fps, H.264/AAC).
+- Загрузить именно `film/mantis-armory-teaser.mp4` (21,7 МиБ, 15 с, 1920×1080, 60 fps, H.264/AAC).
+- Если у аккаунта нет X Premium — бери вариант B (279/280). С вариантом A X попросит сократить.
 - Проверить превью ссылки: `og:image` = `https://npodgornyi.github.io/mantis-armory/og.jpg` (1200×630).
 - Ничего не публиковалось автоматически.

@@ -11,7 +11,7 @@ WebGPU-рендер «hi-bit» пикселями, разборка, стрел�
 > **Laser Blue release:** https://laser.fortytwo.network/ · **Цены API:** https://docs.fortytwo.network/docs/pricing
 >
 > **Фильм:** [`film/mantis-field-film.mp4`](film/mantis-field-film.mp4) — 48 с, 1920×1080, 60 fps, H.264 + AAC 320k.  
-> **Рил для X (60 fps):** [`film/mantis-armory-reel.mp4`](film/mantis-armory-reel.mp4) — 24 с, 1920×1080, 60 fps, быстрый обзор всех возможностей; [постер](film/reel-poster-end.jpg) · [контакт-лист](film/reel-contact-sheet.jpg) · [готовые тексты поста](docs/TWEET.md).  
+> **Тизер для X (60 fps, без музыки):** [`film/mantis-armory-teaser.mp4`](film/mantis-armory-teaser.mp4) — 15 с, 1920×1080, только один финиш MANTIS и звуки выстрелов; [постер](film/teaser-poster-end.jpg) · [контакт-лист](film/teaser-contact-sheet.jpg) · [тексты поста](docs/TWEET.md).  
 > **Постер:** [`film/poster-mantis.jpg`](film/poster-mantis.jpg) · **Арт-досье:** [`docs/DESIGN.md`](docs/DESIGN.md) · **Звук:** [`docs/SOUND.md`](docs/SOUND.md) · **QA:** [`docs/QA.md`](docs/QA.md)
 
 ![MANTIS — главный экран](screenshots/01-hero-mantis-1920.png)
@@ -175,7 +175,7 @@ WebGPU-рендер «hi-bit» пикселями, разборка, стрел�
 - **`prefers-reduced-motion`:** `is-calm`, без зерна/пульсаций, спокойный финал фильма.
 - **Фильм:** 20 контрольных точек по всем битам, 0 ошибок; полный прогон 48 с.
 - **Деплой:** GitHub Pages, HTTPS; [`docs/deploy-test.json`](docs/deploy-test.json) — 6/6 PASS (загрузка, аудио из-под подпути, тема, фильм, 0 ошибок/0 failed requests); workflow ≈ 40 с. См. [docs/DEPLOY.md](docs/DEPLOY.md).
-- **Рил для X:** 24.000 с · 1920×1080 · 60 fps · yuv420p · H.264 + AAC 320k; 1325 кадров screencast (54.68 fps) → 1440 кадров на 60 fps; аудио — высокоэнергетичный монтаж скора (`8–12 + 28–48 с`, −13.4 LUFS, lag 0, corr 0.9990–0.9994); 32-кадровый контакт-лист, 4 постера, 0 ошибок.
+- **Тизер для X (15 с, без музыки):** 15.000 с · 1920×1080 · 60 fps · yuv420p · H.264 + AAC; 829 кадров screencast (53.49 fps) → 900 кадров на 60 fps; только SFX: 11 выстрелов, перезарядка, тиканье деталей, клики (−16.7 LUFS, TP −1.0 dBFS, lag 0, corr 0.9999); один финиш MANTIS, без монтажа всех финишей; 30-кадровый контакт-лист, 4 постера, 0 ошибок.
 - **Сборка:** `npm run build` — статический `dist/`; production-превью проверено на 4190.
 
 **Честные ограничения:** проверялось в Chrome (WebGPU + WebGL2); Safari/Firefox с WebGPU
@@ -222,7 +222,7 @@ npm run qa             # 49 проверок + screenshots/ + docs/qa-results.js
 node tools/qa-extra.mjs  # WebGL fallback + prefers-reduced-motion
 node tools/film-qa.mjs   # 20 точек по фильму
 npm run film           # 48s фильм 1080p60 → film/mantis-field-film.mp4
-node tools/record-reel.mjs  # 24s рил 1080p60 → film/mantis-armory-reel.mp4
+node tools/record-teaser.mjs  # 15s тизер 1080p60 без музыки → film/mantis-armory-teaser.mp4
 node tools/deploy-test.mjs  # smoke-тест живого GitHub Pages
 ```
 
